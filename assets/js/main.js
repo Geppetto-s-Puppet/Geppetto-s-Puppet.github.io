@@ -381,62 +381,6 @@
     a.addEventListener('ended', function () { box.classList.remove('is-play'); btn.textContent = '▶'; });
   })();
 
-  /* ══════════ 11. もちもの ══════════ */
-  (function inventory() {
-    var slots = $$('.slot'), name = $('#invName'), text = $('#invText'), lv = $('#invLv');
-    var picked = null;
-    /* スロットのアイコン。12×12。a=主色 p=桃 k=線 h=紙 s=黄 */
-    var ICO = [
-      '....kkkk......k.kaak.k...kakkaakkak...kaaaaaak..kkkaahhaakkkkaaah..haaakkaaah..haaakkkkaahhaakkk..kaaaaaak...kakkaakkak...k.kaak.k......kkkk....',
-      '.................kk.........khhk........khak.......khaak.......khaaak.ss..khaaaakss.hhkhaaaakpp...khaaaaakpp.khaaaaaak...kkkkkkkkk..............',
-      '................kkkk......kksssk..s..kssskk......kssk.......ksssk.....s.ksssk.......kssssk.......ksssskkkk...ksssssssk....kkssskk.......kkk.....',
-      '................k..k........k..k.kk...kkakkakk...kk.k..k........k..k........k..k.kk...kkakkakk...kk.k..k........k..k........k..k................',
-      '...p...p......p...p........p...p.................kkkkkkkkk...khhhhhhhk...kaaaaaaak...kaassaaak...kaassaaak....kaaaaak.....kaaaaak......kkkkk....',
-      '..............kkkk.......kaaaak......kakaak......kaaaakkkk....kkaaaaaak.....kkkkaak..kkkk..kaak.ksssskkkssk.ksssssssssk..kkkkkkkkk.p............',
-      '.............kkkkkkkkkk..kaaaaaaaak..kahhhhhhak..kaaahhaaak..kaaahhaaak..kaaahhaaak..kaaahhaaak...kaaaaaak.....kaaaak.......kkkk................',
-      '.............k........k..kk......kk..kakkkkkkak.kaaaaaaaaaakkahhaaaahhakkahkaaaakhakkaaaakkaaaakkaaaaaaaaaak.kakhkhkhak...kkkkkkkk..............',
-      '..k.k.k.k....kkkkkkkkk..kkaaaaaaakk..kasssssak..kkaskkksakk..kasksksak..kkaskkksakk..kasssssak..kkaaaaaaakk..kkkkkkkkk....k.k.k.k...............',
-      '.............kk......kk..kak....kak...kak..kak.....kakkak.......kppk........kppk.......kakkak.....kak..kak...kak....kak..kk......kk.............',
-      '................kk.kk.......kakak.....kkkkkkk..k..kakakak.kkkkkkkkkkkkakkaaaaaaaaaakkaaaaaahaak..kaaaaaaak....kkkkkkk....h..h..h................',
-      '..............kk....kk...kppk..kaak..kppk..kaak...kk....kk....k.....k.....k....k......k..kk.......kkk.........kk.........kssk.........kk........',
-      '......................p..kkkkkkk.ppp.kaaaaak..p..kahhaakk.k..kahhaakakk..kaaaaakaak..kaaaaakakk..kaaaaakk.k..kkkkkkk......k...k......kk...kk....',
-      '................kkkk......kk....kk...k..k..k..k..k...kk...k.k...kppk...kk...kppk...k.k...kk...k..k..k..k..k...kk....kk......kkkk................',
-      '.............kkkkkkkkkk.khhhhhhhhhhkkhhhaaahhhhkkhhahhhahhhkkhhaaaaahhhkkhhahhhahhhkkhhahhhahhhkkhhhhhhhhhhk.kkkkhhkkkk.....khk.........kk......',
-      '.....k..........kpk.........kppk.......kpppk.k....kppsppkpk...kpssspppk..kppssssppk..kpsshhsspk..kpsshhsspk...kpsssspk.....kkppkk........kk.....',
-      '.................kk........kkhhkk....kkhhhhhhkk.khhhhhhhhhhkkkkhhhhhhkkkkaakkhhkkppkkaaaakkppppkkaaaakkppppk.kkaakkppkk....kkkkkk........kk.....'
-    ];
-    $$('.slot').forEach(function (s, i) {
-      var m = ICO[i];
-      if (!m || m.length !== 144) return;
-      var out = '';
-      for (var j = 0; j < 144; j++) {
-        if (m[j] !== '.') out += '<rect class="' + m[j] + '" x="' + (j % 12) + '" y="' + ((j / 12) | 0) + '" width="1" height="1"/>';
-      }
-      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('class', 'slot__ico');
-      svg.setAttribute('viewBox', '0 0 12 12');
-      svg.setAttribute('shape-rendering', 'crispEdges');
-      svg.setAttribute('aria-hidden', 'true');
-      svg.innerHTML = out;
-      s.insertBefore(svg, s.firstChild);
-      s.classList.add('slot--ico');
-    });
-
-    function show(s) {
-      picked = s;
-      slots.forEach(function (o) { o.classList.toggle('is-on', o === s); });
-      name.textContent = s.dataset.n;
-      text.textContent = s.dataset.d;
-      lv.textContent = 'RANK ' + s.dataset.lv + '  ' + '★'.repeat({ A: 3, B: 2, C: 1 }[s.dataset.lv] || 1);
-    }
-    slots.forEach(function (s) {
-      s.addEventListener('pointerenter', function () { show(s); });
-      s.addEventListener('focus', function () { show(s); });
-      s.addEventListener('click', function () { show(s); });
-    });
-    document.addEventListener('langchange', function () { if (picked) show(picked); });
-  })();
-
   /* ══════════ 12. 会話ウィンドウ ══════════ */
   (function talk() {
     var el = $('#talkTxt'), cur = $('#talkNext');
