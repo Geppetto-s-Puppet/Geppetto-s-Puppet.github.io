@@ -445,15 +445,17 @@
 @media (max-width:640px){
   /* プレイヤーは画面下のバーにする */
   .player{left:0;right:0;bottom:0;width:auto;padding:8px 12px;box-shadow:0 -4px 0 var(--edge)}
-  .player__deck{display:none}
-  .player__label{display:none}
+  .player__handle,.spk,.cass,.player__vol span{display:none}
+  .player__top{display:block}
+  .player__deck{padding:0;background:none;box-shadow:none}
+  .player__title{text-align:left}
+  .player__row{margin-top:2px}
   .ticker{bottom:72px}
   .scrolldown{display:none}
   .hud--top{padding:10px 14px}
   .hud-cta{padding:6px 10px}
   .hud-cta span{display:none}   /* 狭い画面では封筒だけ残す */
   .links{grid-template-columns:1fr}
-  .brand__txt{font-size:var(--t-s)}
 
   /* 狭い画面では、ヒーローの文字をウィンドウに載せて確実に読めるようにする */
   .hero__haze{

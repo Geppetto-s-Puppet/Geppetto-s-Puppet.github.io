@@ -75,12 +75,9 @@
   box-shadow:0 4px 0 0 var(--edge);
 }
 .hud--top.is-hide{transform:translateY(-120%)}
-.hud__right{display:flex;align-items:center;gap:12px}
+.hud__right{display:flex;align-items:center;gap:12px;margin-left:auto}
 
-.brand{display:flex;align-items:center;gap:10px;--ty:0px;flex:none}
-.brand__mark{width:28px;height:28px;flex:none;display:block}
-.brand__txt{font-family:var(--f-d);font-size:var(--t-m);letter-spacing:.12em}
-
+.nav{margin-left:auto}
 .nav ul{display:flex;gap:2px}
 .nav__a{
   position:relative;display:block;padding:4px 10px;
@@ -142,34 +139,46 @@ body[data-lang="en"] .lang__to-en{display:none}
 .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
 .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-10px)}
 
-/* ══════════ BGM プレイヤー ══════════ */
+/* ══════════ BGM プレイヤー（ラジカセ） ══════════
+   取っ手・左右のスピーカー・まんなかのカセット窓。操作するのは下の段だけ。 */
 .player{
-  position:fixed;left:24px;bottom:24px;z-index:60;
-  width:300px;padding:12px;
+  --dot:polygon(36.36% 0.00%,63.64% 0.00%,63.64% 9.09%,81.82% 9.09%,81.82% 18.18%,90.91% 18.18%,90.91% 36.36%,100.00% 36.36%,100.00% 63.64%,90.91% 63.64%,90.91% 81.82%,81.82% 81.82%,81.82% 90.91%,63.64% 90.91%,63.64% 100.00%,36.36% 100.00%,36.36% 90.91%,18.18% 90.91%,18.18% 81.82%,9.09% 81.82%,9.09% 63.64%,0.00% 63.64%,0.00% 36.36%,9.09% 36.36%,9.09% 18.18%,18.18% 18.18%,18.18% 9.09%,36.36% 9.09%);
+  position:fixed;left:24px;bottom:72px;z-index:60;   /* 下の流れる文字の帯にかからない高さ */
+  width:332px;padding:12px;
   background:var(--paper);
   box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge),
              4px 8px 0 var(--shade),8px 4px 0 var(--shade);
   transition:transform .5s var(--e-out);
 }
-.player__deck{
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  height:40px;margin-bottom:8px;background:var(--paper-3);
-  box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--line) 25%,transparent);
+.player__handle{
+  position:absolute;left:64px;right:64px;top:-20px;height:16px;z-index:-1;
+  border:4px solid var(--ink-2);border-bottom:0;
 }
+.player__top{display:flex;align-items:center;gap:10px}
+/* スピーカー：角を段々に落とした丸。再生中は中心がふるえる */
+.spk{position:relative;flex:none;width:44px;height:44px;background:var(--sea2);clip-path:var(--dot)}
+.spk::before{content:"";position:absolute;inset:8px;background:var(--ink);clip-path:var(--dot)}
+.spk::after{content:"";position:absolute;inset:16px;background:var(--sky2);
+  animation:thump .5s steps(2,end) infinite alternate;animation-play-state:paused}
+.player.is-play .spk::after{animation-play-state:running}
+@keyframes thump{ to{ inset:12px } }
+
+.player__deck{flex:1;min-width:0;padding:6px 4px 2px;background:var(--paper-3);
+  box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--line) 18%,transparent)}
+.cass{display:flex;align-items:center;justify-content:center;gap:8px;height:20px}
 .reel{
-  width:16px;height:16px;background:var(--ink);
+  width:8px;height:8px;background:var(--ink);
   box-shadow:0 -4px 0 var(--ink-2),0 4px 0 var(--ink-2),-4px 0 0 var(--ink-2),4px 0 0 var(--ink-2);
   animation:spinmark 1.2s steps(4,end) infinite;animation-play-state:paused;
 }
-.tape{flex:1;max-width:88px;height:4px;background:var(--ink-2)}
+.tape{flex:1;max-width:64px;height:4px;background:var(--ink-2)}
 .player.is-play .reel{animation-play-state:running}
-
-.player__label{font-size:var(--t-xs);color:var(--accent);letter-spacing:.2em;line-height:1.3}
 .player__title{
-  height:26px;overflow:hidden;white-space:nowrap;
-  font-size:var(--t-xs);color:var(--ink);line-height:26px;
+  height:26px;overflow:hidden;white-space:nowrap;text-align:center;
+  font-size:var(--t-xs);color:var(--ink);line-height:26px;letter-spacing:0;
 }
-.player__row{display:flex;align-items:center;gap:10px;margin-top:4px}
+.player__row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.player__vol{display:flex;align-items:center;gap:6px;font-size:var(--t-xs);line-height:1;color:var(--ink-2);letter-spacing:.1em}
 
 .pbtn{
   width:36px;height:36px;flex:none;text-align:center;line-height:34px;
@@ -194,7 +203,9 @@ body[data-lang="en"] .lang__to-en{display:none}
 .player.is-play .eq i{animation-play-state:running}
 @keyframes eq{ from{height:4px} to{height:24px} }
 
-.vol{-webkit-appearance:none;appearance:none;width:64px;height:14px;background:var(--paper-3);
+/* 音量：10%きざみ。目盛りは、つまみの中心が止まる位置に合わせてある（幅90px・つまみ10px → 8pxおき） */
+.vol{-webkit-appearance:none;appearance:none;width:90px;height:14px;
+  background:repeating-linear-gradient(90deg,transparent 0 4px,color-mix(in srgb,var(--line) 45%,transparent) 4px 6px,transparent 6px 8px) var(--paper-3);
   box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--line) 30%,transparent)}
 .vol::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:18px;background:var(--ink);border:0}
 .vol::-moz-range-thumb{width:10px;height:18px;background:var(--ink);border:0;border-radius:0}
