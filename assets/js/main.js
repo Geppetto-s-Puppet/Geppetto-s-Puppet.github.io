@@ -551,18 +551,47 @@
       view.scrollLeft = 0;
     });
 
-    /* サムネを押すと、同じ札の大きい画像が入れ替わる */
+    /* サムネを押すと、同じ札の大きい画像が入れ替わる。
+       ・押したら自動送りを止める（見ている途中で札が流れていかないように）
+       ・押した瞬間に、サムネの絵を上からかぶせる。もう描いてある絵を canvas に写すので、
+         待ち時間なしで前の GIF が隠れる（前の GIF が一瞬でも流れ続けることがない）
+       ・新しい画像を裏で読み込み、差し替えが終わってから、かぶせた絵を外す
+       ・連打しても、最後に押した1枚だけが出る */
     $$('.slide__shots').forEach(function (shots) {
       var main = shots.parentNode.querySelector('img');
       if (!main) return;
+      var cover = document.createElement('canvas');
+      cover.className = 'slide__cover';
+      cover.width = 640; cover.height = 360;
+      cover.setAttribute('aria-hidden', 'true');
+      main.parentNode.insertBefore(cover, main.nextSibling);
+      var cx = cover.getContext('2d');
+      var cur = main.getAttribute('src'), token = 0;
       var mark = function () {
         $$('button', shots).forEach(function (o) {
-          o.classList.toggle('is-on', o.dataset.src === main.getAttribute('src'));
+          o.classList.toggle('is-on', o.dataset.src === cur);
         });
       };
       mark();
       $$('button', shots).forEach(function (b) {
-        b.addEventListener('click', function () { main.src = b.dataset.src; mark(); });
+        b.addEventListener('click', function () {
+          halt();
+          var src = b.dataset.src, my = ++token;
+          if (src === cur) return;
+          cur = src; mark();
+          try { cx.drawImage(b.querySelector('img'), 0, 0, cover.width, cover.height); } catch (err) {}
+          cover.style.height = main.clientHeight + 'px';
+          cover.style.display = 'block';
+          var im = new Image();
+          im.onload = im.onerror = function () {
+            if (my !== token) return;
+            main.onload = main.onerror = function () {
+              if (my === token) cover.style.display = 'none';
+            };
+            main.src = src;
+          };
+          im.src = src;
+        });
       });
     });
 
