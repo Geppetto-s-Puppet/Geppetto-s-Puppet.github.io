@@ -551,21 +551,17 @@
       view.scrollLeft = 0;
     });
 
-    /* BEFORE のサムネを押せば左が、AFTER を押せば右が入れ替わる */
-    var shots = $('#itrShots'), before = $('#itrBefore'), after = $('#itrAfter');
-    if (shots && before && after) {
+    /* サムネを押すと、大きい画像が入れ替わる */
+    var shots = $('#itrShots'), main = $('#itrMain');
+    if (shots && main) {
       var mark = function () {
         $$('button', shots).forEach(function (o) {
-          var t = o.dataset.lab === 'BEFORE' ? before : after;
-          o.classList.toggle('is-on', o.dataset.src === t.getAttribute('src'));
+          o.classList.toggle('is-on', o.dataset.src === main.getAttribute('src'));
         });
       };
       mark();
       $$('button', shots).forEach(function (b) {
-        b.addEventListener('click', function () {
-          (b.dataset.lab === 'BEFORE' ? before : after).src = b.dataset.src;
-          mark();
-        });
+        b.addEventListener('click', function () { main.src = b.dataset.src; mark(); });
       });
     }
 

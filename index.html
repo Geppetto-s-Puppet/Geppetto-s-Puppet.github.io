@@ -21,10 +21,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link rel="preload" href="assets/fonts/PixelMplus10-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=23">
-<link rel="stylesheet" href="assets/css/base.css?v=23">
-<link rel="stylesheet" href="assets/css/components.css?v=23">
-<link rel="stylesheet" href="assets/css/sections.css?v=23">
+<link rel="stylesheet" href="assets/css/tokens.css?v=36">
+<link rel="stylesheet" href="assets/css/base.css?v=36">
+<link rel="stylesheet" href="assets/css/components.css?v=36">
+<link rel="stylesheet" href="assets/css/sections.css?v=36">
 </head>
 
 <body>
@@ -196,24 +196,91 @@
       <span class="sec-rule"></span>
     </div>
 
-    <p class="sec-lead" data-rv data-en="Eight picks first. Use ◀ ▶, drag, or the arrow keys.">まずは代表作を8つ。◀ ▶ かドラッグで動きます。</p>
-
     <div class="pick" id="pick" data-rv data-rv-d="60">
       <div class="pick__view" id="pickView">
         <div class="pick__track" id="pickTrack">
+          <article class="slide">
+            <div class="slide__left">
+              <div class="slide__head">
+                <h3 class="slide__t">SSGI for Garry's Mod</h3>
+                <p class="slide__tags"><span>HLSL</span><span>Lua</span><span data-en="Paper implementation">論文実装</span><span data-en="DX9 port">DX9移植</span></p>
+              </div>
+              <div class="slide__art">
+              <img src="assets/img/works/ssgi-split.jpg" alt="Garry's Mod の地下通路。左が SSGI なし、右があり。階段や壁の境目に影が付いている" width="1100" height="555">
+              <span class="slide__badge">HLSL / Lua</span>
+            </div>
+            </div>
+            <div class="slide__body">
+              <p class="slide__d" data-en="Real-time screen space global illumination for Garry's Mod. A real-time SSGI post-processing addon: Visibility Bitmask (Therrien et al., 2023) for horizon-based indirect lighting, and the Edge-Avoiding À-Trous Wavelet Transform (Dammertz et al., 2010) as the denoiser. I read the papers and brought them down to DX9-era shaders myself.">
+                Garry's Mod のリアルタイム画面空間大域照明。Therrien ら (2023) の Visibility Bitmask をホライズンベース間接光に、
+                Dammertz ら (2010) の Edge-Avoiding À-Trous Wavelet をデノイザに使った、
+                リアルタイム SSGI のポストプロセスアドオン。
+                論文を読んで、DX9 世代のシェーダーに落とし込むところまでを自分でやりました。
+              </p>
+              <p class="slide__links">
+                <a href="https://github.com/Geppetto-s-Puppet/GMod-SSGI" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
+              </p>
+            </div>
+          </article>
 
           <article class="slide">
-            <div class="slide__art">
-              <div class="ba">
-                <figure class="ba__x">
-                  <img id="itrBefore" src="assets/img/works/itr-before-1.jpg" alt="Into the Reality を入れる前の Garry's Mod の画面">
-                  <figcaption>BEFORE</figcaption>
-                </figure>
-                <figure class="ba__x">
-                  <img id="itrAfter" src="assets/img/works/itr-after-3.jpg" alt="Into the Reality を入れた後の Garry's Mod の画面">
-                  <figcaption>AFTER</figcaption>
-                </figure>
+            <div class="slide__left">
+              <div class="slide__head">
+                <h3 class="slide__t">PEAK HLSL</h3>
+                <p class="slide__tags"><span>Unity</span><span>BepInEx</span><span>D3D12</span><span data-en="Reflection">リフレクション</span><span data-en="Injection">インジェクション</span></p>
               </div>
+              <div class="slide__art">
+              <canvas class="thumb thumb--slide" data-seed="52" data-art="peak"></canvas>
+              <span class="slide__badge">C++ / C# / D3D12</span>
+            </div>
+            </div>
+            <div class="slide__body">
+              <p class="slide__d" data-en="Injecting custom shaders into an already-shipped game. PEAK renders through URP Forward, so injecting a custom shader after the build should be impossible. Without patching the executable, I load a DLL with BepInEx, reach private fields through reflection, and force the config flags on with UnsafePass. On the C++ side I steal the device Unity created via ID3D12Resource::GetDevice(), sync with it, and cover the screen with a single large triangle for speed.">
+                ビルド済みゲームに、あとからシェーダーを差し込む。PEAK のレンダリングパイプラインは URP Forward なので、本来ビルド後にカスタムシェーダーを
+                挿すことはできない。.exe を書き換えずに BepInEx で .dll を注入し、リフレクションで private フィールドを叩き、
+                UnsafePass で設定フラグを強制的に立てる。C++ 側では ID3D12Resource::GetDevice() 経由で
+                Unity が作ったデバイスを横取りして同期させ、画面全体を1枚の大きな三角形で覆って最適化。
+              </p>
+              <p class="slide__links">
+                <a href="https://github.com/Geppetto-s-Puppet/PEAK-HLSL" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
+                <a href="https://github.com/Geppetto-s-Puppet/DoronkoWanko_DLSS" target="_blank" rel="noopener" data-tw="press"><span data-en="→ Same idea: DLSS">→ 同系統: DLSS 実装</span></a>
+              </p>
+            </div>
+          </article>
+
+          <article class="slide">
+            <div class="slide__left">
+              <div class="slide__head">
+                <h3 class="slide__t">S.K.U.L.L.</h3>
+                <p class="slide__tags"><span>Java</span><span>CUDA</span><span data-en="Chaotic relaxation">カオス緩和</span><span data-en="Flow field">フローフィールド</span></p>
+              </div>
+              <div class="slide__art">
+              <canvas class="thumb thumb--slide" data-seed="66" data-art="skull"></canvas>
+              <span class="slide__badge">Java / Mixin</span>
+            </div>
+            </div>
+            <div class="slide__body">
+              <p class="slide__d" data-en="Teaching Minecraft zombies how to actually hunt. Zombies share sighting information through a blackboard, flank you, climb walls, bring hounds, and raid your pantry — they even check how fresh the food is. Pathfinding, target selection, stalking, breaching and population scaling. Six custom navigators and fourteen Mixins replacing vanilla behaviour, written in Java with a native component, plus a self-test, a speed calibration pass and a test arena.">
+                Minecraft のゾンビに「狩り」をさせる。共有ブラックボードで索敵情報を配り、側面に回り込み、壁を登り、犬を連れ、
+                食料の鮮度まで見て貯蔵庫を狙う。ナビゲーションを6種類自前で書き、
+                Mixin 14枚でバニラの挙動を差し替えています。
+                経路探索、標的選択、待ち伏せ、壁の突破、個体数のスケーリングまで。Java とネイティブコンポーネントで書いています。自己診断・速度較正・テストアリーナ付き。
+              </p>
+              <p class="slide__links">
+                <a href="https://github.com/Geppetto-s-Puppet/SKULL-26.2" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
+              </p>
+            </div>
+          </article>
+
+
+          <article class="slide">
+            <div class="slide__left">
+              <div class="slide__head">
+                <h3 class="slide__t">Into the Reality</h3>
+                <p class="slide__tags"><span>HLSL</span><span>Lua</span><span data-en="JP forum admin">JPフォーラム管理人</span><span data-en="Ported from ReShade">ReShade逆輸入</span></p>
+              </div>
+              <div class="slide__art">
+              <img id="itrMain" src="assets/img/works/itr-before-1.jpg" alt="Into the Reality のスクリーンショット。左上に BEFORE / AFTER の表示" width="744" height="418">
               <div class="slide__shots" id="itrShots">
                 <button type="button" data-src="assets/img/works/itr-before-1.jpg" data-lab="BEFORE"><img src="assets/img/works/itr-before-1.jpg" alt="適用前 1"></button>
                 <button type="button" data-src="assets/img/works/itr-before-2.jpg" data-lab="BEFORE"><img src="assets/img/works/itr-before-2.jpg" alt="適用前 2"></button>
@@ -222,22 +289,15 @@
                 <button type="button" data-src="assets/img/works/itr-after-3.jpg" data-lab="AFTER"><img src="assets/img/works/itr-after-3.jpg" alt="適用後 3"></button>
               </div>
             </div>
+            </div>
             <div class="slide__body">
-              <h3 class="slide__t">Into the Reality</h3>
-              <p class="slide__jp" data-en="All-in-one photorealism pack for Garry's Mod">Garry's Mod 用オールインワン写実化パック</p>
-              <p class="slide__metrics">
-                <b data-en="100+ likes on the Steam Workshop">Workshop で100いいね超</b>
-                <b data-en="Appointed JP forum admin">JPフォーラム管理人に任命</b>
-              </p>
-              <p class="slide__d" data-en="Pushes a 2006 game toward the look of Unrecord or BodyCam. I ported ReShade .fx to .hlsl, compiled it to ps20b.vcs, and bundled CAS + Curved Levels post-processing with noise-based hand shake, weapon sway and realistic fall damage. After releasing it on the Workshop I got in touch with the author of GShader Library, and was appointed admin of the Japanese forum of the Garry's Mod shader community.">
-                2006年のゲーム画面を、Unrecord や BodyCam のようなフォトリアル映像に寄せる。
+              <p class="slide__d" data-en="All-in-one photorealism pack for Garry's Mod. Pushes a 2006 game toward the look of Unrecord or BodyCam. I ported ReShade .fx to .hlsl, compiled it to ps20b.vcs, and bundled CAS + Curved Levels post-processing with noise-based hand shake, weapon sway and realistic fall damage. It passed 100 likes on the Workshop, and after the release I got in touch with the author of GShader Library, and was appointed admin of the Japanese forum of the Garry's Mod shader community.">
+                Garry's Mod 用オールインワン写実化パック。2006年のゲーム画面を、Unrecord や BodyCam のようなフォトリアル映像に寄せる。
                 ReShade の .fx を .hlsl に起こして ps20b.vcs へコンパイルし、CAS と Curved Levels の
                 ポストプロセス、ノイズベースの手ブレと武器スウェイ、落下ダメージの現実化までを一体に。
-                Workshop 公開後、GShader Library の作者とコンタクトが生まれ、
+                Workshop では100を超える「いいね」をもらい、公開後に GShader Library の作者とコンタクトが生まれて、
                 シェーダーコミュニティの JP フォーラム管理人を任されました。
               </p>
-              <p class="slide__q" data-en="&quot;Human vision is nowhere near as strict or accurate as we imagine it to be.&quot;">「人間の視覚処理は、我々が想像するほど厳密かつ正確なものではない」</p>
-              <p class="slide__tags"><span>GLua</span><span>HLSL</span><span>Source Engine</span><span>Shader</span></p>
               <p class="slide__links">
                 <a href="https://github.com/Geppetto-s-Puppet/into-the-reality" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
                 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3649105117" target="_blank" rel="noopener" data-tw="press">→ Workshop</a>
@@ -247,51 +307,24 @@
           </article>
 
           <article class="slide">
-            <div class="slide__art">
-              <img src="assets/img/works/ssgi-split.jpg" alt="Garry's Mod の地下通路。左が SSGI なし、右があり。階段や壁の境目に影が付いている" width="1100" height="555">
-              <span class="slide__badge">HLSL / Lua</span>
-            </div>
-            <div class="slide__body">
-              <h3 class="slide__t">GMod-SSGI</h3>
-              <p class="slide__jp" data-en="Real-time screen space global illumination for Garry's Mod">Garry's Mod のリアルタイム画面空間大域照明</p>
-              <p class="slide__metrics">
-                <b data-en="Ported from 2 published papers">査読論文2本から移植</b>
-                <b data-en="Down to DX9-era shaders">DX9世代へ移植</b>
-              </p>
-              <p class="slide__d" data-en="A real-time SSGI post-processing addon: Visibility Bitmask (Therrien et al., 2023) for horizon-based indirect lighting, and the Edge-Avoiding À-Trous Wavelet Transform (Dammertz et al., 2010) as the denoiser. I read the papers and brought them down to DX9-era shaders myself.">
-                Therrien ら (2023) の Visibility Bitmask をホライズンベース間接光に、
-                Dammertz ら (2010) の Edge-Avoiding À-Trous Wavelet をデノイザに使った、
-                リアルタイム SSGI のポストプロセスアドオン。
-                論文を読んで、DX9 世代のシェーダーに落とし込むところまでを自分でやりました。
-              </p>
-              <p class="slide__tags"><span>HLSL</span><span>Lua</span><span>Deferred</span><span>Denoiser</span></p>
-              <p class="slide__links">
-                <a href="https://github.com/Geppetto-s-Puppet/GMod-SSGI" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
-              </p>
-            </div>
-          </article>
-
-          <article class="slide">
-            <div class="slide__art">
+            <div class="slide__left">
+              <div class="slide__head">
+                <h3 class="slide__t">kappalogic</h3>
+                <p class="slide__tags"><span>Python</span><span>PyTorch</span><span data-en="Mathematical physics">数理物理</span><span data-en="On PyPI">PyPI公開</span></p>
+              </div>
+              <div class="slide__art">
               <canvas class="thumb thumb--slide" data-seed="88" data-art="kappa"></canvas>
               <span class="slide__badge">Python / PyPI</span>
             </div>
+            </div>
             <div class="slide__body">
-              <h3 class="slide__t">kappalogic</h3>
-              <p class="slide__jp" data-en="Rewriting discrete logic as differentiable real-valued formulas">離散論理を、微分可能な実数の式に書き直す</p>
-              <p class="slide__metrics">
-                <b data-en="Published on PyPI">PyPI 公開済み</b>
-                <b data-en="110 tests">テスト110本</b>
-                <b data-en="Machine-precision agreement">機械精度で一致</b>
-              </p>
-              <p class="slide__d" data-en="A library that rewrites AND / OR / XOR, comparisons and branching as smooth formulas over the reals, using a single primitive: kappa(x/ξ) = tanh(x/ξ). As ξ→0 it becomes exact discrete logic; for ξ>0 it is a differentiable relaxation. I verified by hand that the same tanh shows up in heat kernels, Fermi distributions, kink solitons, hyperbolic geometry and information geometry. 110 tests, checked against Fermi-Dirac distributions to machine precision and against the energy of φ⁴ kink solitons.">
-                <code>kappa(x/ξ) = tanh(x/ξ)</code> という唯一の基本ブロックだけで、AND / OR / XOR や
+              <p class="slide__d" data-en="Rewriting discrete logic as differentiable real-valued formulas. A library that rewrites AND / OR / XOR, comparisons and branching as smooth formulas over the reals, using a single primitive: kappa(x/ξ) = tanh(x/ξ). As ξ→0 it becomes exact discrete logic; for ξ>0 it is a differentiable relaxation. I verified by hand that the same tanh shows up in heat kernels, Fermi distributions, kink solitons, hyperbolic geometry and information geometry. 110 tests, checked against Fermi-Dirac distributions to machine precision and against the energy of φ⁴ kink solitons. Published on PyPI.">
+                離散論理を、微分可能な実数の式に書き直す。<code>kappa(x/ξ) = tanh(x/ξ)</code> という唯一の基本ブロックだけで、AND / OR / XOR や
                 比較演算、場合分けを「実数上の滑らかな式」として書き直すライブラリ。
                 ξ→0 で厳密な離散論理に、ξ&gt;0 で微分可能な緩和になります。
                 同じ tanh が熱核・フェルミ分布・キンクソリトン・双曲幾何・情報幾何に共通して現れることを、
-                手を動かして検証しながら積み上げました。テストは110本。フェルミ・ディラック分布とは機械精度で、φ⁴ キンクソリトンのエネルギーとも照合しています。
+                手を動かして検証しながら積み上げました。テストは110本。フェルミ・ディラック分布とは機械精度で、φ⁴ キンクソリトンのエネルギーとも照合しています。PyPI で公開済み。
               </p>
-              <p class="slide__tags"><span>Python</span><span>PyTorch</span><span>数理物理</span><span>PyPI</span></p>
               <p class="slide__links">
                 <a href="https://github.com/Geppetto-s-Puppet/kappalogic" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
                 <a href="https://pypi.org/project/kappalogic/" target="_blank" rel="noopener" data-tw="press">→ PyPI</a>
@@ -300,126 +333,23 @@
           </article>
 
           <article class="slide">
-            <div class="slide__art">
-              <canvas class="thumb thumb--slide" data-seed="52" data-art="peak"></canvas>
-              <span class="slide__badge">C++ / C# / D3D12</span>
-            </div>
-            <div class="slide__body">
-              <h3 class="slide__t">PEAK-HLSL</h3>
-              <p class="slide__jp" data-en="Injecting custom shaders into an already-shipped game">ビルド済みゲームに、あとからシェーダーを差し込む</p>
-              <p class="slide__metrics">
-                <b data-en="No executable patching">.exe を書き換えずに注入</b>
-                <b data-en="Steals Unity's D3D12 device">D3D12 デバイスを横取り</b>
-              </p>
-              <p class="slide__d" data-en="PEAK renders through URP Forward, so injecting a custom shader after the build should be impossible. I load a DLL with BepInEx, reach private fields through reflection, and force the config flags on with UnsafePass. On the C++ side I steal the device Unity created via ID3D12Resource::GetDevice(), sync with it, and cover the screen with a single large triangle for speed.">
-                PEAK のレンダリングパイプラインは URP Forward なので、本来ビルド後にカスタムシェーダーを
-                挿すことはできない。BepInEx で .dll を注入し、リフレクションで private フィールドを叩き、
-                UnsafePass で設定フラグを強制的に立てる。C++ 側では ID3D12Resource::GetDevice() 経由で
-                Unity が作ったデバイスを横取りして同期させ、画面全体を1枚の大きな三角形で覆って最適化。
-              </p>
-              <p class="slide__tags"><span>Unity</span><span>BepInEx</span><span>D3D12</span><span>Win32 API</span></p>
-              <p class="slide__links">
-                <a href="https://github.com/Geppetto-s-Puppet/PEAK-HLSL" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
-                <a href="https://github.com/Geppetto-s-Puppet/DoronkoWanko_DLSS" target="_blank" rel="noopener" data-tw="press"><span data-en="→ Same idea: DLSS">→ 同系統: DLSS 実装</span></a>
-              </p>
-            </div>
-          </article>
-
-          <article class="slide">
-            <div class="slide__art">
-              <canvas class="thumb thumb--slide" data-seed="66" data-art="skull"></canvas>
-              <span class="slide__badge">Java / Mixin</span>
-            </div>
-            <div class="slide__body">
-              <h3 class="slide__t">SKULL-26.2</h3>
-              <p class="slide__jp" data-en="Teaching Minecraft zombies how to actually hunt">Minecraft のゾンビに「狩り」をさせる</p>
-              <p class="slide__metrics">
-                <b data-en="6 custom navigators">自作ナビ6種</b>
-                <b data-en="14 Mixins">Mixin 14枚</b>
-                <b data-en="Native component">ネイティブ実装つき</b>
-              </p>
-              <p class="slide__d" data-en="Zombies share sighting information through a blackboard, flank you, climb walls, bring hounds, and raid your pantry — they even check how fresh the food is. Pathfinding, target selection, stalking, breaching and population scaling. Six custom navigators and fourteen Mixins replacing vanilla behaviour, written in Java with a native component, plus a self-test, a speed calibration pass and a test arena.">
-                共有ブラックボードで索敵情報を配り、側面に回り込み、壁を登り、犬を連れ、
-                食料の鮮度まで見て貯蔵庫を狙う。ナビゲーションを6種類自前で書き、
-                Mixin 14枚でバニラの挙動を差し替えています。
-                経路探索、標的選択、待ち伏せ、壁の突破、個体数のスケーリングまで。Java とネイティブコンポーネントで書いています。自己診断・速度較正・テストアリーナ付き。
-              </p>
-              <p class="slide__tags"><span>Java</span><span>Mixin</span><span>Pathfinding</span><span>Game AI</span></p>
-              <p class="slide__links">
-                <a href="https://github.com/Geppetto-s-Puppet/SKULL-26.2" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
-              </p>
-            </div>
-          </article>
-
-          <article class="slide">
-            <div class="slide__art">
-              <img src="assets/img/works/cudachan-1.jpg" alt="コンテナ内で nvidia-smi を実行し RTX 4060 を認識している画面">
-              <span class="slide__badge">CUDA / Docker</span>
-            </div>
-            <div class="slide__body">
-              <h3 class="slide__t">CUDAちゃん <small data-en="CudaChan">／ CudaChan</small></h3>
-              <p class="slide__jp" data-en="A lightweight local-LLM runtime for a laptop RTX 4060">ノートPCの RTX 4060 でローカル LLM を動かす軽量ランタイム</p>
-              <p class="slide__metrics">
-                <b data-en="4-bit NF4 into 8GB VRAM">8GB VRAM に 4bit 量子化</b>
-                <b data-en="Harvard CS50 final project">CS50 最終課題</b>
-              </p>
-              <p class="slide__d" data-en="NormalFloat4 (4-bit) quantization to fit inside 8GB of VRAM. Ubuntu 22.04 + CUDA 12.3.2 is sealed into Docker so the environment is reproducible, and the chat loop keeps the model resident to avoid reloading. Native Japanese support. Submitted as my final project for Harvard's CS50.">
-                8GB VRAM に載せきるための NormalFloat4（4bit）量子化。
-                Ubuntu 22.04 + CUDA 12.3.2 を Docker に丸ごと閉じ込めて環境を再現可能にし、
-                対話ループでモデルを常駐させて再読み込みを避ける。日本語ネイティブ対応。
-                ハーバード大学の CS50 最終課題として提出したものです。
-              </p>
-              <p class="slide__tags"><span>CUDA</span><span>Docker</span><span>PyTorch</span><span>bitsandbytes</span></p>
-              <p class="slide__links">
-                <a href="https://github.com/Geppetto-s-Puppet/old-cudachan-renamed-pychan" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
-              </p>
-            </div>
-          </article>
-
-          <article class="slide">
-            <div class="slide__art">
-              <canvas class="thumb thumb--slide" data-seed="14" data-art="jikkyo"></canvas>
-              <span class="slide__badge">Python / LLM</span>
-            </div>
-            <div class="slide__body">
-              <h3 class="slide__t">実況ちゃん <small data-en="Zikkyou-Chan">／ Zikkyou-Chan</small></h3>
-              <p class="slide__jp" data-en="An auto-editing AI for game commentary videos">ゲーム実況の自動編集AI（複数人対応）</p>
-              <p class="slide__metrics">
-                <b data-en="Runs fully offline">ふだんは完全ローカル</b>
-                <b data-en="Long-form + clips">長尺と切り抜きの両方</b>
-              </p>
-              <p class="slide__d" data-en="An auto-editor tuned for the old Nico-Nico feel: light cuts, lots of talk, comedy first. &quot;Long-hair-chan&quot; learns cuts, captions, blackouts, fast-forwards, BGM and punchlines from voice prints and assembles the full video; &quot;Short-hair-chan&quot; transcribes it and finds the funny moments to clip. Both run fully locally in normal use.">
-                昔のニコニコ動画よろしく、編集少なめ・トーク多め・ギャグ重視で仕上げる自動編集ツール。
-                「ロングヘアちゃん」が声紋データからカット / テロップ / 暗転 / 早送り / BGM / オチを学習して
-                長尺を作り、「ショートヘアちゃん」が文字起こしと前後フレームから面白いシーンを見つけて
-                切り抜きを作ります。編集も切り抜きも、普段は完全にローカルで回ります。
-              </p>
-              <p class="slide__tags"><span>Python</span><span>Ollama</span><span>ffmpeg</span><span>NVENC</span></p>
-              <p class="slide__links">
-                <a href="https://github.com/Geppetto-s-Puppet/Zikkyou-Chan" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
-              </p>
-            </div>
-          </article>
-
-          <article class="slide">
-            <div class="slide__art">
+            <div class="slide__left">
+              <div class="slide__head">
+                <h3 class="slide__t">Friendly Fire Ø</h3>
+                <p class="slide__tags"><span>Java</span><span>UPnP</span><span>Mixin</span><span data-en="Packet control">パケット制御</span></p>
+              </div>
+              <div class="slide__art">
               <canvas class="thumb thumb--slide" data-seed="41" data-art="ff"></canvas>
               <span class="slide__badge">Java / Skript</span>
             </div>
+            </div>
             <div class="slide__body">
-              <h3 class="slide__t">フレンドリー・ファイア <small data-en="Friendly Fire">／ Friendly Fire</small></h3>
-              <p class="slide__jp" data-en="A Paper minigame server">Paper 製ミニゲームサーバー</p>
-              <p class="slide__metrics">
-                <b data-en="Years of running servers">長年のサーバー運営の集大成</b>
-                <b data-en="Direct FAWE API">FAWE API 直叩き</b>
-              </p>
-              <p class="slide__d" data-en="&quot;Maybe it is unfair. But you like it, right?&quot; I dropped Skript's built-in WorldEdit bridge and drive the FastAsyncWorldEdit Java API directly instead, clearing and pasting maps inside async sections, tuned with Aikar's Flags and port-forwarded over UPnP.">
-                「理不尽すぎるかもだけど、好きでしょ？　こういうの」。
+              <p class="slide__d" data-en="A Paper minigame server. &quot;Maybe it is unfair. But you like it, right?&quot; I dropped Skript's built-in WorldEdit bridge and drive the FastAsyncWorldEdit Java API directly instead, clearing and pasting maps inside async sections, tuned with Aikar's Flags and port-forwarded over UPnP. The culmination of years of running servers.">
+                Paper 製ミニゲームサーバー。「理不尽すぎるかもだけど、好きでしょ？　こういうの」。
                 Skript 内蔵の WorldEdit 連携をやめ、FastAsyncWorldEdit の Java API を直接叩く実装へ移行。
                 マップの消去と貼り付けを非同期セクションで回し、Aikar's Flags でチューニング、
-                UPnP でポート開放まで。
+                UPnP でポート開放まで。長年のサーバー運営の集大成です。
               </p>
-              <p class="slide__tags"><span>Java</span><span>Skript</span><span>FAWE API</span><span>UPnP</span></p>
               <p class="slide__links">
                 <a href="https://github.com/Geppetto-s-Puppet/Friendly-Fire" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
               </p>
@@ -432,7 +362,7 @@
       <div class="pick__bar">
         <button class="pnav" id="pPrev" aria-label="前の作品" data-tw="press">◀</button>
         <div class="pdots" id="pDots" role="tablist" aria-label="代表作"></div>
-        <span class="pcount"><b id="pNow">01</b> / 08</span>
+        <span class="pcount"><b id="pNow">01</b> / 06</span>
         <button class="pnav" id="pNext" aria-label="次の作品" data-tw="press">▶</button>
       </div>
     </div>
@@ -827,8 +757,8 @@
   </div>
 </footer>
 
-<script src="assets/js/tween.js?v=23"></script>
-<script src="assets/js/scene.js?v=23"></script>
-<script src="assets/js/main.js?v=23"></script>
+<script src="assets/js/tween.js?v=36"></script>
+<script src="assets/js/scene.js?v=36"></script>
+<script src="assets/js/main.js?v=36"></script>
 </body>
 </html>
