@@ -18,6 +18,11 @@
   }
   $$('[data-age]').forEach(function (el) { el.textContent = age(); });
 
+  /* 「〇年」は始めた年からの引き算（サーバー運営は 2011年から） */
+  $$('[data-since]').forEach(function (el) {
+    el.textContent = new Date().getFullYear() - parseInt(el.dataset.since, 10);
+  });
+
   /* 公開リポジトリ数は GitHub から。取れなければ HTML の値のまま */
   (function repoCount() {
     var el = $('#repoCount');

@@ -203,9 +203,9 @@ body[data-lang="en"] .lang__to-en{display:none}
 .player.is-play .eq i{animation-play-state:running}
 @keyframes eq{ from{height:4px} to{height:24px} }
 
-/* 音量：10%きざみ。目盛りは、つまみの中心が止まる位置に合わせてある（幅90px・つまみ10px → 8pxおき） */
+/* 音量：20%きざみ。目盛りは、つまみの中心が止まる位置に合わせてある（幅90px・つまみ10px → 16pxおき） */
 .vol{-webkit-appearance:none;appearance:none;width:90px;height:14px;
-  background:repeating-linear-gradient(90deg,transparent 0 4px,color-mix(in srgb,var(--line) 45%,transparent) 4px 6px,transparent 6px 8px) var(--paper-3);
+  background:repeating-linear-gradient(90deg,transparent 0 4px,color-mix(in srgb,var(--line) 45%,transparent) 4px 6px,transparent 6px 16px) var(--paper-3);
   box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--line) 30%,transparent)}
 .vol::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:18px;background:var(--ink);border:0}
 .vol::-moz-range-thumb{width:10px;height:18px;background:var(--ink);border:0;border-radius:0}

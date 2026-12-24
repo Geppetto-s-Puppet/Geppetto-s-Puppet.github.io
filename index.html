@@ -18,10 +18,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link rel="preload" href="assets/fonts/PixelMplus10-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=17">
-<link rel="stylesheet" href="assets/css/base.css?v=17">
-<link rel="stylesheet" href="assets/css/components.css?v=17">
-<link rel="stylesheet" href="assets/css/sections.css?v=17">
+<link rel="stylesheet" href="assets/css/tokens.css?v=23">
+<link rel="stylesheet" href="assets/css/base.css?v=23">
+<link rel="stylesheet" href="assets/css/components.css?v=23">
+<link rel="stylesheet" href="assets/css/sections.css?v=23">
 </head>
 
 <body>
@@ -80,7 +80,7 @@
   <div class="player__row">
     <button class="pbtn" id="playBtn" aria-label="再生 / 停止">▶</button>
     <div class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <label class="player__vol"><span aria-hidden="true">VOL</span><input id="vol" class="vol" type="range" min="0" max="100" step="10" value="50" aria-label="音量"></label>
+    <label class="player__vol"><span aria-hidden="true">VOL</span><input id="vol" class="vol" type="range" min="0" max="100" step="20" value="60" aria-label="音量"></label>
   </div>
 </aside>
 
@@ -119,7 +119,7 @@
   <div class="wrap">
     <ul class="facts__grid">
       <li><b><span data-age>22</span>歳</b><span data-en="Kumamoto, JP">熊本市</span></li>
-      <li><b>15年</b><span data-en="running servers">サーバー運営</span></li>
+      <li><b><span data-since="2011">15</span>年</b><span data-en="running servers">サーバー運営</span></li>
       <li><b id="repoCount">22</b><span data-en="public repositories">公開リポジトリ</span></li>
       <li><b>200k</b><span data-en="views on commentary">実況の再生数</span></li>
       <li><b>JP/EN/RO</b><span data-en="languages spoken">話せる言語</span></li>
@@ -161,10 +161,10 @@
         </dl>
 
         <div class="stats">
-          <div class="stat"><span class="stat__n" data-en="LLM">LLM</span><span class="bar"><i data-val="86"></i></span><span class="stat__v" data-count="86">0</span></div>
-          <div class="stat"><span class="stat__n" data-en="GRAPHICS">GRAPHICS</span><span class="bar"><i data-val="90"></i></span><span class="stat__v" data-count="90">0</span></div>
-          <div class="stat"><span class="stat__n" data-en="SERVER OPS">SERVER</span><span class="bar"><i data-val="88"></i></span><span class="stat__v" data-count="88">0</span></div>
-          <div class="stat"><span class="stat__n" data-en="PHYSICS">PHYS</span><span class="bar"><i data-val="74"></i></span><span class="stat__v" data-count="74">0</span></div>
+          <div class="stat"><span class="stat__n" data-en="LLM">LLM</span><span class="bar"><i data-val="55"></i></span><span class="stat__v" data-count="55">0</span></div>
+          <div class="stat"><span class="stat__n" data-en="GRAPHICS">GRAPHICS</span><span class="bar"><i data-val="70"></i></span><span class="stat__v" data-count="70">0</span></div>
+          <div class="stat"><span class="stat__n" data-en="SERVER OPS">SERVER</span><span class="bar"><i data-val="62"></i></span><span class="stat__v" data-count="62">0</span></div>
+          <div class="stat"><span class="stat__n" data-en="PHYSICS">PHYS</span><span class="bar"><i data-val="55"></i></span><span class="stat__v" data-count="55">0</span></div>
           <div class="stat"><span class="stat__n" data-en="GAME SKILL">ゲームのうで</span><span class="bar"><i data-val="99"></i></span><span class="stat__v" data-count="99">0</span></div>
         </div>
       </div>
@@ -173,8 +173,8 @@
     <div class="talk frame" data-rv data-rv-d="150">
       <span class="talk__face" aria-hidden="true">◆</span>
       <p class="talk__txt" id="talkTxt"
-         data-lines="幼少期より、独学でプログラミングに没頭してきました。|既存システムのリバースエンジニアリングやMOD開発が好きで、ゲームサーバーの構築・運営・広報を10年以上しています。|専門学校の一年目は、東京の歌舞伎町と百人町に一ヶ月だけ住んでいました。西成の炊き出しに行ったこともあります。|今年の3月には六本木のAI自動化企業から内定をいただきましたが、辞退して放送大学に入り直しました。もう少し土台から学びたかったからです。|いまは METAL GARDEN という屋号で、受託開発とオンライン英語講師をしています。|これからはチーム規模での課題解決に挑み、低レイヤからモダンな技術まで幅広く学びたい。|ゆくゆくは、広い視野と専門性を両立させた「T字型のプレイヤー」になりたいです。"
-         data-lines-en="I have been teaching myself programming since I was a child.|I love reverse engineering existing systems and building mods, and I have been running game servers — building, operating and promoting them — for over ten years.|In my first year at college I lived in Kabukicho and Hyakunincho in Tokyo for a month. I have also helped at a soup kitchen in Nishinari, Osaka.|In March this year I received an offer from an AI automation company in Roppongi. I declined it and went back to university instead, because I wanted a firmer foundation first.|I now run my own business, METAL GARDEN: contract development and online English tutoring.|Next I want to solve problems at team scale, and learn broadly from the low level up to modern stacks.|My goal is to become a T-shaped player: wide view, real depth."></p>
+         data-lines="幼少期より、独学でプログラミングに没頭してきました。|既存システムのリバースエンジニアリングやMOD開発が好きで、ゲームサーバーの構築・運営・広報を長年しています。|専門学校の一年目は、東京の歌舞伎町と百人町に一ヶ月だけ住んでいました。西成の炊き出しに行ったこともあります。|今年の3月には六本木のAI自動化企業から内定をいただきましたが、辞退して放送大学に入り直しました。もう少し土台から学びたかったからです。|いまは METAL GARDEN という屋号で、受託開発とオンライン英語講師をしています。|これからはチーム規模での課題解決に挑み、低レイヤからモダンな技術まで幅広く学びたいです！|ゆくゆくは、広い視野と専門性を両立させた「T字型のプレイヤー」になれたらなと……。"
+         data-lines-en="I have been teaching myself programming since I was a child.|I love reverse engineering existing systems and building mods, and I have been running game servers — building, operating and promoting them — for many years.|In my first year at college I lived in Kabukicho and Hyakunincho in Tokyo for a month. I have also helped at a soup kitchen in Nishinari, Osaka.|In March this year I received an offer from an AI automation company in Roppongi. I declined it and went back to university instead, because I wanted a firmer foundation first.|I now run my own business, METAL GARDEN: contract development and online English tutoring.|Next I want to solve problems at team scale, and learn broadly from the low level up to modern stacks!|Someday, I hope to become a T-shaped player: wide view, real depth..."></p>
       <span class="talk__next" id="talkNext">▼</span>
     </div>
 
@@ -407,7 +407,7 @@
               <h3 class="slide__t">フレンドリー・ファイア <small data-en="Friendly Fire">／ Friendly Fire</small></h3>
               <p class="slide__jp" data-en="A Paper minigame server">Paper 製ミニゲームサーバー</p>
               <p class="slide__metrics">
-                <b data-en="15 years of running servers">サーバー運営15年の集大成</b>
+                <b data-en="Years of running servers">長年のサーバー運営の集大成</b>
                 <b data-en="Direct FAWE API">FAWE API 直叩き</b>
               </p>
               <p class="slide__d" data-en="&quot;Maybe it is unfair. But you like it, right?&quot; I dropped Skript's built-in WorldEdit bridge and drive the FastAsyncWorldEdit Java API directly instead, clearing and pasting maps inside async sections, tuned with Aikar's Flags and port-forwarded over UPnP.">
@@ -740,7 +740,7 @@
         <img src="assets/img/gallery/plushies.jpg" alt="クリーパーやゾンビのぬいぐるみ、フィギュアや漫画が並んだ棚">
         <figcaption>
           <b data-en="The shelf at home">家にあるぬいぐるみたち</b>
-          <span data-en="Minecraft has been next to me for fifteen years, in one form or another.">Minecraft とは、かたちを変えて15年つきあっています。</span>
+          <span data-en="Minecraft has been next to me for many years, in one form or another.">Minecraft とは、かたちを変えて長年つきあっています。</span>
         </figcaption>
       </figure>
 
@@ -824,8 +824,8 @@
   </div>
 </footer>
 
-<script src="assets/js/tween.js?v=17"></script>
-<script src="assets/js/scene.js?v=17"></script>
-<script src="assets/js/main.js?v=17"></script>
+<script src="assets/js/tween.js?v=23"></script>
+<script src="assets/js/scene.js?v=23"></script>
+<script src="assets/js/main.js?v=23"></script>
 </body>
 </html>

@@ -95,9 +95,10 @@
 .kv dd small{display:block;margin-top:2px}
 
 .stats{display:grid;gap:10px}
-.stat{display:grid;grid-template-columns:130px 1fr 46px;align-items:center;gap:14px}
-.stat__n{font-size:var(--t-xs);letter-spacing:.06em;color:var(--ink-2)}
-.stat__v{font-size:var(--t-xs);text-align:right}
+.stat{display:grid;grid-template-columns:130px 1fr 68px;align-items:center;gap:14px}
+.stat__n{font-size:var(--t-xs);letter-spacing:.06em;color:var(--ink-2);white-space:nowrap}
+.stat__v{font-size:var(--t-xs);text-align:right;white-space:nowrap}
+.stat__v::before{content:"Lv.";color:var(--ink-2)}
 .bar{
   position:relative;height:20px;background:var(--paper-3);
   box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--line) 25%,transparent);
@@ -450,7 +451,8 @@
   .player__deck{padding:0;background:none;box-shadow:none}
   .player__title{text-align:left}
   .player__row{margin-top:2px}
-  .ticker{bottom:72px}
+  /* 下に固定したプレイヤーのぶん、ヒーローを短くする。帯はヒーローの底につけたまま */
+  .hero{min-height:calc(100svh - 72px)}
   .scrolldown{display:none}
   .hud--top{padding:10px 14px}
   .hud-cta{padding:6px 10px}
@@ -486,7 +488,8 @@
   .facts__grid{grid-template-columns:repeat(2,1fr)}
   .kv>div{flex-direction:column;gap:2px}
   .kv dt{width:auto}
-  .stat{grid-template-columns:100px 1fr 40px;gap:10px}
+  .stat{grid-template-columns:122px 1fr 58px;gap:8px}
+  .stat__n{letter-spacing:0}
 
   .slide{padding:16px}
   .pick__bar{gap:12px}
