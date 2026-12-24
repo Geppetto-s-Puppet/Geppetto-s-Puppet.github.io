@@ -21,10 +21,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link rel="preload" href="assets/fonts/PixelMplus10-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=36">
-<link rel="stylesheet" href="assets/css/base.css?v=36">
-<link rel="stylesheet" href="assets/css/components.css?v=36">
-<link rel="stylesheet" href="assets/css/sections.css?v=36">
+<link rel="stylesheet" href="assets/css/tokens.css?v=41">
+<link rel="stylesheet" href="assets/css/base.css?v=41">
+<link rel="stylesheet" href="assets/css/components.css?v=41">
+<link rel="stylesheet" href="assets/css/sections.css?v=41">
 </head>
 
 <body>
@@ -206,8 +206,12 @@
                 <p class="slide__tags"><span>HLSL</span><span>Lua</span><span data-en="Paper implementation">論文実装</span><span data-en="DX9 port">DX9移植</span></p>
               </div>
               <div class="slide__art">
-              <img src="assets/img/works/ssgi-split.jpg" alt="Garry's Mod の地下通路。左が SSGI なし、右があり。階段や壁の境目に影が付いている" width="1100" height="555">
-              <span class="slide__badge">HLSL / Lua</span>
+              <img src="assets/img/works/ssgi-1.jpg" alt="SSGI for Garry's Mod のスクリーンショット" width="1280" height="720">
+              <div class="slide__shots">
+                <button type="button" data-src="assets/img/works/ssgi-1.jpg"><img src="assets/img/works/ssgi-1.jpg" alt="左が SSGI なし、右があり"></button>
+                <button type="button" data-src="assets/img/works/ssgi-2.jpg"><img src="assets/img/works/ssgi-2.jpg" alt="設定を変えた6枚のくらべ"></button>
+                <button type="button" data-src="assets/img/works/ssgi-3.jpg"><img src="assets/img/works/ssgi-3.jpg" alt="暗い部屋で、箱のふちに間接光が回りこむ"></button>
+              </div>
             </div>
             </div>
             <div class="slide__body">
@@ -226,12 +230,17 @@
           <article class="slide">
             <div class="slide__left">
               <div class="slide__head">
-                <h3 class="slide__t">PEAK HLSL</h3>
+                <h3 class="slide__t">Shader Library for PEAK</h3>
                 <p class="slide__tags"><span>Unity</span><span>BepInEx</span><span>D3D12</span><span data-en="Reflection">リフレクション</span><span data-en="Injection">インジェクション</span></p>
               </div>
               <div class="slide__art">
-              <canvas class="thumb thumb--slide" data-seed="52" data-art="peak"></canvas>
-              <span class="slide__badge">C++ / C# / D3D12</span>
+                <img src="assets/img/works/peak-1.jpg" alt="Shader Library for PEAK のスクリーンショット" width="1280" height="720">
+                <div class="slide__shots">
+                  <button type="button" data-src="assets/img/works/peak-1.jpg"><img src="assets/img/works/peak-1.jpg" alt="シェーダーを入れる前の PEAK の画面"></button>
+                  <button type="button" data-src="assets/img/works/peak-2.jpg"><img src="assets/img/works/peak-2.jpg" alt="シェーダーを入れた後の PEAK の画面"></button>
+                  <button type="button" data-src="assets/img/works/peak-3.jpg"><img src="assets/img/works/peak-3.jpg" alt="シェーダーが使う中間バッファ（暗い画面）"></button>
+                  <button type="button" data-src="assets/img/works/peak-4.jpg"><img src="assets/img/works/peak-4.jpg" alt="シェーダーが使う法線バッファ"></button>
+                </div>
             </div>
             </div>
             <div class="slide__body">
@@ -252,11 +261,20 @@
             <div class="slide__left">
               <div class="slide__head">
                 <h3 class="slide__t">S.K.U.L.L.</h3>
-                <p class="slide__tags"><span>Java</span><span>CUDA</span><span data-en="Chaotic relaxation">カオス緩和</span><span data-en="Flow field">フローフィールド</span></p>
+                <p class="slide__tags"><span>Java</span><span>CUDA</span><span>Mixin</span><span data-en="Chaotic relaxation">カオス緩和</span><span data-en="Flow field">フローフィールド</span></p>
               </div>
               <div class="slide__art">
-              <canvas class="thumb thumb--slide" data-seed="66" data-art="skull"></canvas>
-              <span class="slide__badge">Java / Mixin</span>
+                <img src="assets/img/works/skull-1.gif" alt="S.K.U.L.L. の動作のようす" width="1280" height="720">
+                <div class="slide__shots">
+                  <button type="button" data-src="assets/img/works/skull-1.gif"><img src="assets/img/works/skull-1.jpg" alt="RUNNER の突進"></button>
+                  <button type="button" data-src="assets/img/works/skull-2.gif"><img src="assets/img/works/skull-2.jpg" alt="RUNNER のパルクール"></button>
+                  <button type="button" data-src="assets/img/works/skull-3.gif"><img src="assets/img/works/skull-3.jpg" alt="CLIMBER が塔を登る"></button>
+                  <button type="button" data-src="assets/img/works/skull-4.gif"><img src="assets/img/works/skull-4.jpg" alt="CLIMBER が浮いた足場へ"></button>
+                  <button type="button" data-src="assets/img/works/skull-5.gif"><img src="assets/img/works/skull-5.jpg" alt="LEECH が水中で群れる"></button>
+                  <button type="button" data-src="assets/img/works/skull-6.gif"><img src="assets/img/works/skull-6.jpg" alt="HOUND が側面へ回り込む"></button>
+                  <button type="button" data-src="assets/img/works/skull-7.gif"><img src="assets/img/works/skull-7.jpg" alt="群れとアイアンゴーレム"></button>
+                  <button type="button" data-src="assets/img/works/skull-8.gif"><img src="assets/img/works/skull-8.jpg" alt="DRAGGER のフック"></button>
+                </div>
             </div>
             </div>
             <div class="slide__body">
@@ -313,8 +331,11 @@
                 <p class="slide__tags"><span>Python</span><span>PyTorch</span><span data-en="Mathematical physics">数理物理</span><span data-en="On PyPI">PyPI公開</span></p>
               </div>
               <div class="slide__art">
-              <canvas class="thumb thumb--slide" data-seed="88" data-art="kappa"></canvas>
-              <span class="slide__badge">Python / PyPI</span>
+                <img src="assets/img/works/kappa-1.jpg" alt="kappalogic の検証グラフ" width="1280" height="720">
+                <div class="slide__shots">
+                  <button type="button" data-src="assets/img/works/kappa-1.jpg"><img src="assets/img/works/kappa-1.jpg" alt="OR(a, b) が広い範囲で判定を誤ることを示す図"></button>
+                  <button type="button" data-src="assets/img/works/kappa-2.jpg"><img src="assets/img/works/kappa-2.jpg" alt="ゲートごとに ξ→0 のスケーリング則が違うことを示す図"></button>
+                </div>
             </div>
             </div>
             <div class="slide__body">
@@ -332,29 +353,6 @@
             </div>
           </article>
 
-          <article class="slide">
-            <div class="slide__left">
-              <div class="slide__head">
-                <h3 class="slide__t">Friendly Fire Ø</h3>
-                <p class="slide__tags"><span>Java</span><span>UPnP</span><span>Mixin</span><span data-en="Packet control">パケット制御</span></p>
-              </div>
-              <div class="slide__art">
-              <canvas class="thumb thumb--slide" data-seed="41" data-art="ff"></canvas>
-              <span class="slide__badge">Java / Skript</span>
-            </div>
-            </div>
-            <div class="slide__body">
-              <p class="slide__d" data-en="A Paper minigame server. &quot;Maybe it is unfair. But you like it, right?&quot; I dropped Skript's built-in WorldEdit bridge and drive the FastAsyncWorldEdit Java API directly instead, clearing and pasting maps inside async sections, tuned with Aikar's Flags and port-forwarded over UPnP. The culmination of years of running servers.">
-                Paper 製ミニゲームサーバー。「理不尽すぎるかもだけど、好きでしょ？　こういうの」。
-                Skript 内蔵の WorldEdit 連携をやめ、FastAsyncWorldEdit の Java API を直接叩く実装へ移行。
-                マップの消去と貼り付けを非同期セクションで回し、Aikar's Flags でチューニング、
-                UPnP でポート開放まで。長年のサーバー運営の集大成です。
-              </p>
-              <p class="slide__links">
-                <a href="https://github.com/Geppetto-s-Puppet/Friendly-Fire" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
-              </p>
-            </div>
-          </article>
 
         </div>
       </div>
@@ -362,7 +360,7 @@
       <div class="pick__bar">
         <button class="pnav" id="pPrev" aria-label="前の作品" data-tw="press">◀</button>
         <div class="pdots" id="pDots" role="tablist" aria-label="代表作"></div>
-        <span class="pcount"><b id="pNow">01</b> / 06</span>
+        <span class="pcount"><b id="pNow">01</b> / 05</span>
         <button class="pnav" id="pNext" aria-label="次の作品" data-tw="press">▶</button>
       </div>
     </div>
@@ -757,8 +755,8 @@
   </div>
 </footer>
 
-<script src="assets/js/tween.js?v=36"></script>
-<script src="assets/js/scene.js?v=36"></script>
-<script src="assets/js/main.js?v=36"></script>
+<script src="assets/js/tween.js?v=41"></script>
+<script src="assets/js/scene.js?v=41"></script>
+<script src="assets/js/main.js?v=41"></script>
 </body>
 </html>

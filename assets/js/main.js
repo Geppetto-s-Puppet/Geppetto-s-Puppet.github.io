@@ -551,9 +551,10 @@
       view.scrollLeft = 0;
     });
 
-    /* サムネを押すと、大きい画像が入れ替わる */
-    var shots = $('#itrShots'), main = $('#itrMain');
-    if (shots && main) {
+    /* サムネを押すと、同じ札の大きい画像が入れ替わる */
+    $$('.slide__shots').forEach(function (shots) {
+      var main = shots.parentNode.querySelector('img');
+      if (!main) return;
       var mark = function () {
         $$('button', shots).forEach(function (o) {
           o.classList.toggle('is-on', o.dataset.src === main.getAttribute('src'));
@@ -563,7 +564,7 @@
       $$('button', shots).forEach(function (b) {
         b.addEventListener('click', function () { main.src = b.dataset.src; mark(); });
       });
-    }
+    });
 
     go(0, true);
   })();
