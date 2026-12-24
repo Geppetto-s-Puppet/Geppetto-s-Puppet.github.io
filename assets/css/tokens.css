@@ -52,32 +52,8 @@
   --e-step:steps(4,end);
 }
 
-/* ══════════ まひる ══════════ */
-[data-theme="noon"]{
-  --bg:#dbf1fa;
-  --ink:#15294a;          /* 主文字 */
-  --ink-2:#43688d;        /* 副文字 */
-  --paper:#fffbf2;        /* カード地 */
-  --paper-2:#e8f6fc;      /* 面の地 */
-  --paper-3:#d2ecf7;
-  --line:#15294a;         /* 枠線 */
-  --shade:#8fc9e2;        /* ハード影 */
-  --pink:#ff88ae;
-  --sun:#ffcf4d;
-  --accent:#3f57d4;
-  --accent-2:#1a9fb4;
-  --hi:#ffffff;
-  --onlight:#15294a;
-  --sky1:#d6f6ff; --sky2:#8fe2f5; --sky3:#4cc3e8;
-  --sea1:#2f9fd0; --sea2:#1c6fa6;
-  --land:#2b4a68;
-  --grass:#4fb98a;
-  --glow:rgba(255,255,255,.55);
-  --scan:rgba(21,41,74,.055);
-}
-
-/* ══════════ ゆうなぎ ══════════ */
-[data-theme="sunset"]{
+/* ══════════ 配色（ゆうなぎ） ══════════ */
+:root{
   --bg:#ffe2c8;
   --ink:#40203f;
   --ink-2:#7d4560;
@@ -85,6 +61,7 @@
   --paper-2:#ffdfc6;
   --paper-3:#ffcdb2;
   --line:#40203f;
+  --edge:color-mix(in srgb,var(--line) 30%,var(--paper-3));   /* カードの輪郭。線というより紙の厚み */
   --shade:#e69b86;
   --pink:#ff5f92;
   --sun:#ffe27a;
@@ -98,28 +75,4 @@
   --grass:#b8695f;
   --glow:rgba(255,232,180,.5);
   --scan:rgba(64,32,63,.06);
-}
-
-/* ══════════ よふけ ══════════ */
-[data-theme="night"]{
-  --bg:#0a1330;
-  --ink:#dceaff;
-  --ink-2:#9db3d8;
-  --paper:#16224a;
-  --paper-2:#101a3c;
-  --paper-3:#0c1533;
-  --line:#5f7ec4;
-  --shade:#050b1e;
-  --pink:#ff9fc4;
-  --sun:#ffe9a8;
-  --accent:#7ce0ff;
-  --accent-2:#b48cff;
-  --hi:#2b3f76;
-  --onlight:#0b1430;
-  --sky1:#0b1330; --sky2:#1d2c5c; --sky3:#38508f;
-  --sea1:#14355a; --sea2:#0a1e38;
-  --land:#0a1226;
-  --grass:#1d4a4c;
-  --glow:rgba(140,200,255,.35);
-  --scan:rgba(0,0,0,.16);
 }

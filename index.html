@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-theme="noon">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,10 +18,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link rel="preload" href="assets/fonts/PixelMplus10-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=10">
-<link rel="stylesheet" href="assets/css/base.css?v=10">
-<link rel="stylesheet" href="assets/css/components.css?v=10">
-<link rel="stylesheet" href="assets/css/sections.css?v=10">
+<link rel="stylesheet" href="assets/css/tokens.css?v=13">
+<link rel="stylesheet" href="assets/css/base.css?v=13">
+<link rel="stylesheet" href="assets/css/components.css?v=13">
+<link rel="stylesheet" href="assets/css/sections.css?v=13">
 </head>
 
 <body>
@@ -42,12 +42,11 @@
 <div class="overlay-scan" aria-hidden="true"></div>
 <div class="overlay-vig" aria-hidden="true"></div>
 <div class="petals" id="petals" aria-hidden="true"></div>
-<div class="wipe" id="wipe" aria-hidden="true"></div>
 
 <!-- ══════════════ HUD ══════════════ -->
 <header class="hud hud--top" id="hudTop">
   <a class="brand" href="#hero" data-tw="press">
-    <span class="brand__mark" aria-hidden="true"></span>
+    <svg class="brand__mark" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="1" height="1" fill="#ffe27a"/><rect x="5" y="1" width="1" height="1" fill="#ffe27a"/><rect x="6" y="1" width="1" height="1" fill="#ffe27a"/><rect x="7" y="1" width="1" height="1" fill="#ffe27a"/><rect x="3" y="2" width="1" height="1" fill="#ffe27a"/><rect x="4" y="2" width="1" height="1" fill="#fff6d8"/><rect x="5" y="2" width="1" height="1" fill="#fff6d8"/><rect x="6" y="2" width="1" height="1" fill="#ffe27a"/><rect x="7" y="2" width="1" height="1" fill="#ffe27a"/><rect x="8" y="2" width="1" height="1" fill="#ffe27a"/><rect x="2" y="3" width="1" height="1" fill="#ffe27a"/><rect x="3" y="3" width="1" height="1" fill="#fff6d8"/><rect x="4" y="3" width="1" height="1" fill="#fff6d8"/><rect x="5" y="3" width="1" height="1" fill="#ffe27a"/><rect x="6" y="3" width="1" height="1" fill="#ffe27a"/><rect x="7" y="3" width="1" height="1" fill="#ffe27a"/><rect x="8" y="3" width="1" height="1" fill="#ffe27a"/><rect x="9" y="3" width="1" height="1" fill="#ffe27a"/><rect x="2" y="4" width="1" height="1" fill="#ffe27a"/><rect x="3" y="4" width="1" height="1" fill="#ffe27a"/><rect x="4" y="4" width="1" height="1" fill="#ffe27a"/><rect x="5" y="4" width="1" height="1" fill="#ffe27a"/><rect x="6" y="4" width="1" height="1" fill="#ffe27a"/><rect x="7" y="4" width="1" height="1" fill="#ffe27a"/><rect x="8" y="4" width="1" height="1" fill="#ffe27a"/><rect x="9" y="4" width="1" height="1" fill="#ffe27a"/><rect x="1" y="5" width="1" height="1" fill="#ffe27a"/><rect x="2" y="5" width="1" height="1" fill="#ffe27a"/><rect x="3" y="5" width="1" height="1" fill="#ffe27a"/><rect x="4" y="5" width="1" height="1" fill="#ffe27a"/><rect x="5" y="5" width="1" height="1" fill="#ffe27a"/><rect x="6" y="5" width="1" height="1" fill="#ffe27a"/><rect x="7" y="5" width="1" height="1" fill="#ffe27a"/><rect x="8" y="5" width="1" height="1" fill="#ffe27a"/><rect x="9" y="5" width="1" height="1" fill="#ffe27a"/><rect x="10" y="5" width="1" height="1" fill="#ffe27a"/><rect x="0" y="6" width="1" height="1" fill="#8a4478"/><rect x="1" y="6" width="1" height="1" fill="#8a4478"/><rect x="2" y="6" width="1" height="1" fill="#8a4478"/><rect x="3" y="6" width="1" height="1" fill="#8a4478"/><rect x="4" y="6" width="1" height="1" fill="#8a4478"/><rect x="5" y="6" width="1" height="1" fill="#8a4478"/><rect x="6" y="6" width="1" height="1" fill="#8a4478"/><rect x="7" y="6" width="1" height="1" fill="#8a4478"/><rect x="8" y="6" width="1" height="1" fill="#8a4478"/><rect x="9" y="6" width="1" height="1" fill="#8a4478"/><rect x="10" y="6" width="1" height="1" fill="#8a4478"/><rect x="11" y="6" width="1" height="1" fill="#8a4478"/><rect x="2" y="7" width="1" height="1" fill="#f4718c"/><rect x="3" y="7" width="1" height="1" fill="#f4718c"/><rect x="4" y="7" width="1" height="1" fill="#f4718c"/><rect x="5" y="7" width="1" height="1" fill="#f4718c"/><rect x="6" y="7" width="1" height="1" fill="#f4718c"/><rect x="7" y="7" width="1" height="1" fill="#f4718c"/><rect x="8" y="7" width="1" height="1" fill="#f4718c"/><rect x="9" y="7" width="1" height="1" fill="#f4718c"/><rect x="5" y="8" width="1" height="1" fill="#f4718c"/><rect x="6" y="8" width="1" height="1" fill="#f4718c"/><rect x="1" y="9" width="1" height="1" fill="#f4718c"/><rect x="2" y="9" width="1" height="1" fill="#f4718c"/><rect x="3" y="9" width="1" height="1" fill="#f4718c"/><rect x="8" y="9" width="1" height="1" fill="#f4718c"/><rect x="9" y="9" width="1" height="1" fill="#f4718c"/><rect x="10" y="9" width="1" height="1" fill="#f4718c"/><rect x="4" y="10" width="1" height="1" fill="#f4718c"/><rect x="5" y="10" width="1" height="1" fill="#f4718c"/><rect x="6" y="10" width="1" height="1" fill="#f4718c"/><rect x="7" y="10" width="1" height="1" fill="#f4718c"/></svg>
     <span class="brand__txt">ALEX</span>
   </a>
 
@@ -72,12 +71,6 @@
   </div>
 </header>
 
-<!-- 時刻テーマ -->
-<div class="hud hud--theme" role="group" aria-label="時間帯を変える">
-  <button class="tsw is-on" data-theme-set="noon" aria-pressed="true" title="まひる">☀</button>
-  <button class="tsw" data-theme-set="sunset" aria-pressed="false" title="ゆうなぎ">▲</button>
-  <button class="tsw" data-theme-set="night" aria-pressed="false" title="よふけ">☆</button>
-</div>
 
 <!-- BGM -->
 <audio id="bgm" src="assets/audio/tangy.mp3" loop preload="none"></audio>
@@ -96,11 +89,6 @@
   </div>
 </aside>
 
-<div class="rail" aria-hidden="true">
-  <span class="rail__line"><i id="railFill"></i></span>
-  <span class="rail__train" id="railTrain"></span>
-</div>
-
 <main>
 
 <!-- ══════════════ 00 HERO ══════════════ -->
@@ -111,22 +99,18 @@
   <div class="hero__inner">
     <p class="hero__eyebrow" data-rv data-en="BETWEEN SPRING AND SUMMER">SPRING &amp; SUMMER — 春と夏のあいだ</p>
 
-    <h1 class="hero__title" data-rv data-rv-d="60">
+    <h1 class="hero__title" id="heroTitle" data-rv data-rv-d="60">
       <span class="hero__t1">TAKERU</span>
       <span class="hero__t2">ALEXANDRU</span>
+      <canvas class="hero__logo" id="heroLogo" aria-hidden="true"></canvas>
     </h1>
 
     <p class="hero__role" data-rv data-rv-d="140"
-       data-en="Graphics Programmer ／ CUDA, DirectX, HLSL">グラフィックスプログラマー ／ CUDA, DirectX, HLSL</p>
+       data-en="Graphics Programmer ／ C++, CUDA, DirectX">グラフィックスプログラマー ／ C++, CUDA, DirectX</p>
 
-    <div class="hero__cta" data-rv data-rv-d="260">
-      <a href="#works" class="btn btn--primary" data-tw="press"><span data-en="▶ SEE MY WORKS">▶ WORKS をみる</span></a>
-      <a href="#contact" class="btn btn--ico" data-tw="press"><i class="ico" aria-hidden="true"><svg width="30" height="20" viewBox="0 0 12 8" shape-rendering="crispEdges"><g fill="currentColor"><rect x="0" y="0" width="12" height="1"/><rect x="0" y="7" width="12" height="1"/><rect x="0" y="1" width="1" height="6"/><rect x="11" y="1" width="1" height="6"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="4" width="4" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/></g></svg></i><span data-en="CONTACT">CONTACT</span></a>
-    </div>
   </div>
 
   <a href="#about" class="scrolldown" aria-label="次のセクションへ">
-    <span class="scrolldown__txt">SCROLL</span>
     <span class="scrolldown__arw">▼</span>
   </a>
 
@@ -266,7 +250,7 @@
 
           <article class="slide">
             <div class="slide__art">
-              <canvas class="thumb thumb--slide" data-seed="31"></canvas>
+              <img src="assets/img/works/ssgi-split.jpg" alt="Garry's Mod の地下通路。左が SSGI なし、右があり。階段や壁の境目に影が付いている" width="1100" height="555">
               <span class="slide__badge">HLSL / Lua</span>
             </div>
             <div class="slide__body">
@@ -291,7 +275,7 @@
 
           <article class="slide">
             <div class="slide__art">
-              <canvas class="thumb thumb--slide" data-seed="88"></canvas>
+              <canvas class="thumb thumb--slide" data-seed="88" data-art="kappa"></canvas>
               <span class="slide__badge">Python / PyPI</span>
             </div>
             <div class="slide__body">
@@ -319,7 +303,7 @@
 
           <article class="slide">
             <div class="slide__art">
-              <canvas class="thumb thumb--slide" data-seed="52"></canvas>
+              <canvas class="thumb thumb--slide" data-seed="52" data-art="peak"></canvas>
               <span class="slide__badge">C++ / C# / D3D12</span>
             </div>
             <div class="slide__body">
@@ -345,7 +329,7 @@
 
           <article class="slide">
             <div class="slide__art">
-              <canvas class="thumb thumb--slide" data-seed="66"></canvas>
+              <canvas class="thumb thumb--slide" data-seed="66" data-art="skull"></canvas>
               <span class="slide__badge">Java / Mixin</span>
             </div>
             <div class="slide__body">
@@ -396,7 +380,7 @@
 
           <article class="slide">
             <div class="slide__art">
-              <canvas class="thumb thumb--slide" data-seed="14"></canvas>
+              <canvas class="thumb thumb--slide" data-seed="14" data-art="jikkyo"></canvas>
               <span class="slide__badge">Python / LLM</span>
             </div>
             <div class="slide__body">
@@ -421,7 +405,7 @@
 
           <article class="slide">
             <div class="slide__art">
-              <canvas class="thumb thumb--slide" data-seed="41"></canvas>
+              <canvas class="thumb thumb--slide" data-seed="41" data-art="ff"></canvas>
               <span class="slide__badge">Java / Skript</span>
             </div>
             <div class="slide__body">
@@ -741,6 +725,22 @@
         </figcaption>
       </figure>
 
+      <figure class="gal gal--sm">
+        <img src="assets/img/gallery/bihami.png" alt="明るい髪をまとめた、黒い上着のデフォルメキャラクター" width="320" height="420" loading="lazy">
+        <figcaption>
+          <b>ビハ美</b>
+          <span data-en="A character I drew.">自分で描いたキャラクター。</span>
+        </figcaption>
+      </figure>
+
+      <figure class="gal gal--sm">
+        <img src="assets/img/gallery/bihako.png" alt="猫耳のフードをかぶった、長い髪のデフォルメキャラクター" width="320" height="382" loading="lazy">
+        <figcaption>
+          <b>ビハ子</b>
+          <span data-en="A character I drew.">自分で描いたキャラクター。</span>
+        </figcaption>
+      </figure>
+
       <figure class="gal gal--w">
         <img src="assets/img/gallery/plushies.jpg" alt="クリーパーやゾンビのぬいぐるみ、フィギュアや漫画が並んだ棚">
         <figcaption>
@@ -829,8 +829,8 @@
   </div>
 </footer>
 
-<script src="assets/js/tween.js?v=10"></script>
-<script src="assets/js/scene.js?v=10"></script>
-<script src="assets/js/main.js?v=10"></script>
+<script src="assets/js/tween.js?v=13"></script>
+<script src="assets/js/scene.js?v=13"></script>
+<script src="assets/js/main.js?v=13"></script>
 </body>
 </html>
