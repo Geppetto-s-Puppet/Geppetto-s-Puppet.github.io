@@ -377,7 +377,7 @@
 .gal--sm{flex-basis:244px;max-width:244px}
 .gal--sm img{padding:14px;background:var(--paper-3)}
 .gal--w{flex-basis:274px;max-width:274px}
-.gal figcaption{margin-top:10px;padding:0 2px 2px;text-align:center;font-size:var(--t-xs);color:var(--ink);line-height:1.6;letter-spacing:0;white-space:nowrap}
+.gal figcaption{margin:10px -4px 0;padding:0 0 2px;text-align:center;font-size:var(--t-xs);color:var(--ink);line-height:1.6;letter-spacing:0;white-space:nowrap}
 .sec-lead--end{margin-top:28px;margin-bottom:0}
 
 /* ══════════ 06 CONTACT ══════════ */

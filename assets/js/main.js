@@ -586,7 +586,7 @@
       var done = function () {
         var was = label.textContent;
         btn.classList.add('is-done');
-        label.textContent = document.documentElement.lang === 'en' ? 'COPIED' : 'コピーしました';
+        label.textContent = 'COPIED';
         setTimeout(function () { btn.classList.remove('is-done'); label.textContent = was; }, 1600);
       };
       if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function () {});

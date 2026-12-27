@@ -21,10 +21,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link rel="preload" href="assets/fonts/PixelMplus10-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=90">
-<link rel="stylesheet" href="assets/css/base.css?v=90">
-<link rel="stylesheet" href="assets/css/components.css?v=90">
-<link rel="stylesheet" href="assets/css/sections.css?v=90">
+<link rel="stylesheet" href="assets/css/tokens.css?v=97">
+<link rel="stylesheet" href="assets/css/base.css?v=97">
+<link rel="stylesheet" href="assets/css/components.css?v=97">
+<link rel="stylesheet" href="assets/css/sections.css?v=97">
 </head>
 
 <body>
@@ -120,8 +120,8 @@
 <section class="facts" aria-label="要点">
   <div class="wrap">
     <ul class="facts__grid">
-      <li><b><span data-age>22</span>歳</b><span data-en="Kumamoto, JP">熊本市</span></li>
-      <li><b><span data-since="2011">15</span>年</b><span data-en="running servers">サーバー運営</span></li>
+      <li><b><span data-age>22</span><span data-en=" y/o">歳</span></b><span data-en="Kumamoto, JP">熊本市</span></li>
+      <li><b><span data-since="2011">15</span><span data-en=" yrs">年</span></b><span data-en="running servers">サーバー運営</span></li>
       <li><b id="repoCount">22</b><span data-en="public repositories">公開リポジトリ</span></li>
       <li><b>200k</b><span data-en="views on commentary">実況の再生数</span></li>
       <li><b>JP/EN/RO</b><span data-en="languages spoken">話せる言語</span></li>
@@ -176,7 +176,7 @@
       <span class="talk__face" aria-hidden="true">◆</span>
       <p class="talk__txt" id="talkTxt"
          data-lines="幼少期より、独学でプログラミングに没頭してきました。|既存システムのリバースエンジニアリングやMOD開発が好きで、ゲームサーバーの構築・運営・広報を長年しています。|専門学校の一年目は、東京の歌舞伎町と百人町に一ヶ月だけ住んでいました。西成の炊き出しに行ったこともあります。|今年の3月には六本木のAI自動化企業から内定をいただきましたが、辞退して放送大学に入り直しました。もう少し土台から学びたかったからです。|いまは METAL GARDEN という屋号で、受託開発とオンライン英語講師をしています。|これからはチーム規模での課題解決に挑み、低レイヤからモダンな技術まで幅広く学びたいです！|ゆくゆくは、広い視野と専門性を両立させた「T字型のプレイヤー」になれたらなと……。"
-         data-lines-en="I have been teaching myself programming since I was a child.|I love reverse engineering existing systems and building mods, and I have been running game servers — building, operating and promoting them — for many years.|In my first year at college I lived in Kabukicho and Hyakunincho in Tokyo for a month. I have also helped at a soup kitchen in Nishinari, Osaka.|In March this year I received an offer from an AI automation company in Roppongi. I declined it and went back to university instead, because I wanted a firmer foundation first.|I now run my own business, METAL GARDEN: contract development and online English tutoring.|Next I want to solve problems at team scale, and learn broadly from the low level up to modern stacks!|Someday, I hope to become a T-shaped player: wide view, real depth..."></p>
+         data-lines-en="I have been teaching myself programming since I was a child.|I love reverse engineering existing systems and building mods, and I have been running game servers — building, operating and promoting them — for many years.|In my first year at college I lived in Kabukicho and Hyakunincho in Tokyo for a month. I have also been to a soup kitchen in Nishinari, Osaka.|In March this year I received an offer from an AI automation company in Roppongi. I declined it and went back to university instead, because I wanted a firmer foundation first.|I now run my own business, METAL GARDEN: contract development and online English tutoring.|Next I want to solve problems at team scale, and learn broadly from the low level up to modern stacks!|Someday, I hope to become a T-shaped player: wide view, real depth..."></p>
       <span class="talk__next" id="talkNext">▼</span>
     </div>
 
@@ -277,9 +277,9 @@
             </div>
             </div>
             <div class="slide__body">
-              <p class="slide__d" data-en="A server-side Fabric mod that turns Minecraft zombies into enemies that seriously hunt you! Instead of each one finding its own path, the whole horde gets a single map (a flow field), computed on the GPU with CUDA. With 1,000 zombies, a tick runs about 4x faster and pathfinding about 29x faster. There are seven enemy types: they share information and flank, climb walls, bring hounds, and even go for your food stores. Written in Java with 33 Mixins and a CUDA kernel, connected through the FFM API!">
+              <p class="slide__d" data-en="A server-side Fabric mod that turns Minecraft zombies into enemies that seriously hunt you! Instead of each one finding its own path, the whole horde gets a single map (a flow field), computed on the GPU with CUDA. With 1,000 zombies, compared with running the same solver on the CPU, a tick runs about 4x faster and pathfinding about 29x faster. There are seven enemy types: they share information and flank, climb walls, bring hounds, and even go for your food stores. Written in Java with 33 Mixins and a CUDA kernel, connected through the FFM API!">
                 Minecraft のゾンビを、本気で狩りに来る敵に作り変える、Fabric のサーバーサイド MOD です！ 1体ずつ道を探すかわりに、群れ全体へ1枚の地図（フローフィールド）を配り、その計算を CUDA で GPU に任せています。
-                ゾンビ1,000体で、1ティックの処理が約4倍、道探しは約29倍速くなりました。
+                ゾンビ1,000体のとき、同じ計算を CPU でやる場合と比べて、1ティックの処理が約4倍、道探しは約29倍速くなりました。
                 敵は7種類いて、情報を共有して回り込み、壁を登り、犬を連れ、食料の貯蔵庫まで狙ってきます。Java と Mixin 33個、CUDA のカーネルで書いていて、両者は FFM API でつないでいます！
               </p>
               <p class="slide__links">
@@ -385,7 +385,7 @@
         <tr><th>2023.03</th><td data-en="Graduated from Clark Memorial International High School, General Course">クラーク記念国際高等学校 普通科 卒業</td></tr>
         <tr><th>2023.04</th><td data-en="Entered Human Academy Fukuoka, Game Planner Course">総合学園ヒューマンアカデミー福岡校 ゲームプランナー専攻 入学</td></tr>
         <tr><th>2024.03</th><td data-en="Withdrew, to find somewhere I could go deeper">同校 中退 <small>／ より深く学べる環境を目指して</small></td></tr>
-        <tr class="is-now"><th>2026.04<br>—2030</th><td data-en="The Open University of Japan — Bachelor of Arts, Computer Science. Expected to graduate in 2030, studying while I work! I got full marks on every test in CG and Quantum Physics!">放送大学 教養学部 教養学科 情報コース 入学 <small>／ 2030年卒業見込みで、働きながら勉強しています！<b>CG と量子物理のテストは全部満点でした！</b></small></td></tr>
+        <tr class="is-now"><th>2026.04<br>—2030</th><td data-en="The Open University of Japan — Faculty of Liberal Arts, Information Course. Expected to graduate in 2030, studying while I work! I got full marks on every test in CG and Quantum Physics!">放送大学 教養学部 教養学科 情報コース 入学 <small>／ 2030年卒業見込みで、働きながら勉強しています！<b>CG と量子物理のテストは全部満点でした！</b></small></td></tr>
         <tr><th>2026.09</th><td data-en="The University of Tokyo — Matsuo-Iwasawa Lab, course on large language models, completed. I got in through the selection! I did the exercises with PyTorch on Google Colab and submitted the final project too!">東京大学 松尾・岩澤研究室 大規模言語モデル講座 修了 <small>／ 選考を通って受講しました！ Google Colab の PyTorch で演習して、最終課題も出しました！</small></td></tr>
       </tbody></table>
     </div>
@@ -393,11 +393,11 @@
     <div class="cv" data-rv data-rv-d="80">
       <h3 class="cv__h" data-en="WORK">職歴</h3>
       <table class="cv__t"><tbody>
-        <tr><th data-en="student years">学生期</th><td data-en="Christmas event sales staff (3 months)|/ then re-hired by the store manager as izakaya floor staff in Nakasu, Fukuoka">クリスマスイベント 販売スタッフ（3ヶ月）<small>／ 店長の誘いで、中洲の居酒屋スタッフとして再雇用</small></td></tr>
+        <tr><th data-en="student years">学生期</th><td data-en="Christmas event sales staff (3 months)|Then re-hired, at the store manager&#39;s invitation, as izakaya staff in Nakasu, Fukuoka">クリスマスイベント 販売スタッフ（3ヶ月）<small>／ 店長の誘いで、中洲の居酒屋スタッフとして再雇用</small></td></tr>
         <tr><th>2024.06<br>—2025.03</th><td data-en="Kyoritsu Maintenance Co., Ltd. — student dormitory staff, meal service support (part-time). Negotiated the role directly with the dorm manager. Left at the end of contract.">共立メンテナンス株式会社 学生寮スタッフ（寮食補助・パート）<small>／ 寮長に直接交渉して着任。契約期間満了により退職</small></td></tr>
         <tr class="is-now"><th>2025.09</th><td data-en="Bartender in Shimotori, Kumamoto (part-time; my main work comes first, so I cover shifts when they are short-staffed)">熊本市下通にてバーテンダー（アルバイト、本業優先で足りない日のヘルプ要員）</td></tr>
         <tr><th>2026.03</th><td data-en="Received an offer from an AI &amp; automation consulting company in Roppongi, Tokyo — declined it, and chose to build deeper expertise first">六本木の AI&amp;自動化コンサル企業より内定 <small>／ 辞退し、より専門的な知識を身に付けることにしました</small></td></tr>
-        <tr class="is-now"><th>2026.07<br>—現在</th><td data-en="Founder of METAL GARDEN (sole proprietorship). Under contract with asonova Inc. (listed on the Tokyo Stock Exchange, part of the Aeon Fantasy group), I do contract software development and English teaching! Lately I have mostly been designing and building Minecraft Education behaviour packs and custom worlds to client specifications!">個人事業「METAL GARDEN」代表 <small>／ 株式会社 asonova（東証上場・イオンファンタジー傘下）と業務委託契約中で、ソフトウェアの受託開発と英語指導をしています！ 最近は特に、クライアント仕様の Minecraft Education 版ビヘイビアパックやカスタムワールドを設計・実装しています！</small></td></tr>      </tbody></table>
+        <tr class="is-now"><th>2026.07<br><span data-en="—now">—現在</span></th><td data-en="Founder of METAL GARDEN (sole proprietorship). Under contract with asonova Inc., I do contract software development and English teaching! Lately I have mostly been designing and building Minecraft Education behaviour packs and custom worlds to client specifications!">個人事業「METAL GARDEN」代表 <small>／ 株式会社 asonova と業務委託契約中で、ソフトウェアの受託開発と英語指導をしています！ 最近は特に、クライアント仕様の Minecraft Education 版ビヘイビアパックやカスタムワールドを設計・実装しています！</small></td></tr>      </tbody></table>
     </div>
 
     <div class="cv" data-rv data-rv-d="160">
@@ -487,7 +487,7 @@
         <span class="stn__dot"></span>
         <div class="stn__body frame">
           <h3 data-en="High school, and being the strongest">高校時代 ／ 「最強になること」</h3>
-          <p data-en="Back then my top priority was to be the strongest in a game. The more I understood what actually decides a match, the harder I pushed on exactly that. Kill/death ratio of 47 in BananaShooter, first place in the Bolt Cup, a record 79-win streak in Hypixel PVP, S-rank completion in ULTRAKILL and Cuphead! The result: banned from most tournaments, avoided by friends, and accused of cheating so routinely that I kept screen sharing on at all times. Around this time I was also learning analytical mechanics and differential topology from Associate Professor Hiro Shimoyama at the University of Mississippi.">
+          <p data-en="Back then my top priority was to be the strongest in a game. The more I understood what actually decides a match, the harder I pushed on exactly that. Kill/death ratio of 47 in BananaShooter, first place in the Bolt Cup, a record 79-win streak in Hypixel PVP, S-rank completion in ULTRAKILL and Cuphead! The result: banned from most tournaments, and accused of cheating so routinely that I kept screen sharing on at all times. Around this time I was also learning analytical mechanics and differential topology from Associate Professor Hiro Shimoyama at the University of Mississippi.">
             当時の私が最優先していたのは、ゲームで「最強になること」でした。
             何が勝敗を左右するか分かってくるにつれて、それを徹底的に突き詰めるようになりました。
             BananaShooter ではキルレシオ47、ボルトカップでは優勝、Hypixel の PVP では連続79勝で記録を更新、
@@ -570,27 +570,27 @@
     <div class="gallery" data-rv data-rv-d="60">
       <figure class="gal gal--w">
         <img src="assets/img/gallery/birthday-2.jpg" alt="ふたりのデフォルメキャラを描いたイラスト「ALEX ♡ YUKA」">
-        <figcaption data-en="Drawn for our first anniversary">一年記念日の絵</figcaption>
+        <figcaption data-en="1st anniversary drawing">一年記念日の絵</figcaption>
       </figure>
 
       <figure class="gal gal--w">
         <img src="assets/img/gallery/birthday-art.jpg" alt="ふたりの人物とハートを描いたイラスト">
-        <figcaption data-en="Drawn for our second anniversary">二年記念日の絵</figcaption>
+        <figcaption data-en="2nd anniversary drawing">二年記念日の絵</figcaption>
       </figure>
 
       <figure class="gal gal--sm">
         <img src="assets/img/gallery/bihako.png" alt="猫耳のフードをかぶった、長い髪のデフォルメキャラクター" width="320" height="382" loading="lazy">
-        <figcaption data-en="Drawn for a music video">MV用に描きました</figcaption>
+        <figcaption data-en="For a music video">MV用に描きました</figcaption>
       </figure>
 
       <figure class="gal gal--sm">
         <img src="assets/img/gallery/bihami.png" alt="明るい髪をまとめた、黒い上着のデフォルメキャラクター" width="320" height="420" loading="lazy">
-        <figcaption data-en="I used to have blond hair too">自分も金髪にしてました</figcaption>
+        <figcaption data-en="I went blond too">自分も金髪にしてました</figcaption>
       </figure>
 
       <figure class="gal gal--w">
         <img src="assets/img/gallery/r25-1.jpg" alt="港に停めたマットブラックの YZF-R25">
-        <figcaption data-en="My partner (cold in winter, though)">相棒(冬は寒いけど)</figcaption>
+        <figcaption data-en="My ride (cold in winter)">相棒(冬は寒いけど)</figcaption>
       </figure>
 
       <figure class="gal gal--w">
@@ -667,8 +667,8 @@
   </div>
 </footer>
 
-<script src="assets/js/tween.js?v=90"></script>
-<script src="assets/js/scene.js?v=90"></script>
-<script src="assets/js/main.js?v=90"></script>
+<script src="assets/js/tween.js?v=97"></script>
+<script src="assets/js/scene.js?v=97"></script>
+<script src="assets/js/main.js?v=97"></script>
 </body>
 </html>
