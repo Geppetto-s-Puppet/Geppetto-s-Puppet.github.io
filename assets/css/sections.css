@@ -290,7 +290,7 @@
   width:150px;font-weight:400;color:var(--accent);font-size:var(--t-xs);
   letter-spacing:.08em;white-space:nowrap;
 }
-.cv__t td small{display:inline;line-height:1.7}
+.cv__t td small{display:block;line-height:1.7;margin-top:2px}   /* 補足は次の行に下ろす */
 .cv__t tr.is-now td{color:var(--ink)}
 .cv__t tr.is-now th{color:var(--pink)}
 .cv__t tr.is-now{background:color-mix(in srgb,var(--pink) 10%,transparent)}
