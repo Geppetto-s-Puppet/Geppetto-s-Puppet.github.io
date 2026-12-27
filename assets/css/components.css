@@ -148,6 +148,7 @@ body[data-lang="en"] .lang__to-en{display:none}
   background:var(--paper);
   box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge),
              4px 8px 0 var(--shade),8px 4px 0 var(--shade);
+  transform:scale(.9);transform-origin:left bottom;   /* 左下を動かさずに、全体を9割に */
   transition:transform .5s var(--e-out);
 }
 .player__handle{

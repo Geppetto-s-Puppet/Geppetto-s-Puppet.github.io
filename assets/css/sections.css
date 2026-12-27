@@ -429,7 +429,7 @@
 }
 @media (max-width:640px){
   /* プレイヤーは画面下のバーにする */
-  .player{left:0;right:0;bottom:0;width:auto;padding:8px 12px;box-shadow:0 -4px 0 var(--edge)}
+  .player{left:0;right:0;bottom:0;width:auto;padding:8px 12px;box-shadow:0 -4px 0 var(--edge);transform:none}
   .player__handle,.spk,.cass,.player__vol span{display:none}
   .player__top{display:block}
   .player__deck{padding:0;background:none;box-shadow:none}

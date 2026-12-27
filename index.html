@@ -21,10 +21,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link rel="preload" href="assets/fonts/PixelMplus10-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=47">
-<link rel="stylesheet" href="assets/css/base.css?v=47">
-<link rel="stylesheet" href="assets/css/components.css?v=47">
-<link rel="stylesheet" href="assets/css/sections.css?v=47">
+<link rel="stylesheet" href="assets/css/tokens.css?v=51">
+<link rel="stylesheet" href="assets/css/base.css?v=51">
+<link rel="stylesheet" href="assets/css/components.css?v=51">
+<link rel="stylesheet" href="assets/css/sections.css?v=51">
 </head>
 
 <body>
@@ -214,10 +214,10 @@
             </div>
             </div>
             <div class="slide__body">
-              <p class="slide__d" data-en="An addon that adds indirect lighting to Garry's Mod! Even on an old DX9-era engine, it computes light bouncing off walls and floors, and the shadows in the gaps between objects, in real time. Indirect light uses the Visibility Bitmask of Therrien et al. (2023) and denoising uses the À-Trous Wavelet of Dammertz et al. (2010), both rewritten to run on this engine. Now available on the Steam Workshop!">
-                Garry's Mod に間接光を足すアドオンです！ DX9 世代の古いエンジンなのに、壁や床からの照り返しと、物のすき間にできる影を、リアルタイムで計算します。
+              <p class="slide__d" data-en="An addon that adds indirect lighting to Garry's Mod! Even on the DX9-era Source engine, it computes light bouncing off walls and floors, and the shadows in the gaps between objects, in real time. Indirect light uses the Visibility Bitmask of Therrien et al. (2023) and denoising uses the À-Trous Wavelet of Dammertz et al. (2010), both rewritten to run on this engine. It runs on top of GShader Library and is available on the Steam Workshop!">
+                Garry's Mod に間接光を足すアドオンです！ DX9 世代の Source エンジンなのに、壁や床からの照り返しと、物のすき間にできる影を、リアルタイムで計算します。
                 間接光には Therrien ら (2023) の Visibility Bitmask を、ノイズ除去には Dammertz ら (2010) の À-Trous Wavelet を使っていて、
-                このエンジンで動くように書き直しました。Steam ワークショップで公開中です！
+                このエンジンで動くように書き直しました。GShader Library の上で動き、Steam ワークショップで公開中です！
               </p>
               <p class="slide__links">
                 <a href="https://github.com/Geppetto-s-Puppet/GMod-SSGI" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM9 4h1v1h-1zM1 5h1v1h-1zM8 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1z"/></svg>GitHub</a>
@@ -243,15 +243,15 @@
             </div>
             </div>
             <div class="slide__body">
-              <p class="slide__d" data-en="Injecting custom shaders into an already-shipped game. PEAK renders through URP Forward, so injecting a custom shader after the build should be impossible. Without patching the executable, I load a DLL with BepInEx, reach private fields through reflection, and force the config flags on with UnsafePass. On the C++ side I steal the device Unity created via ID3D12Resource::GetDevice(), sync with it, and cover the screen with a single large triangle for speed.">
-                ビルド済みゲームに、あとからシェーダーを差し込む。PEAK のレンダリングパイプラインは URP Forward なので、本来ビルド後にカスタムシェーダーを
-                挿すことはできない。.exe を書き換えずに BepInEx で .dll を注入し、リフレクションで private フィールドを叩き、
-                UnsafePass で設定フラグを強制的に立てる。C++ 側では ID3D12Resource::GetDevice() 経由で
-                Unity が作ったデバイスを横取りして同期させ、画面全体を1枚の大きな三角形で覆って最適化。
+              <p class="slide__d" data-en="A tool that layers your own shaders on top of an already-built Unity game! PEAK uses URP Forward, so normally you cannot add shaders after the build. Without patching the .exe, I load a .dll with BepInEx and use reflection and an UnsafePass to pull out the colour, depth and normal buffers. On the C++ side I borrow the D3D12 device Unity created and, using the Win32 API, draw into a transparent window over the game with a single triangle. I also tried to bring DLSS to another game the same way, but could not force it to output motion vectors, and that is where it stopped!">
+                ビルド済みの Unity ゲームに、あとから自作のシェーダーを重ねるツールです！ PEAK は URP Forward なので、ふつうはビルド後にシェーダーを足せません。
+                そこで <code>.exe</code> は書き換えずに BepInEx で <code>.dll</code> を読み込ませ、リフレクションと <code>UnsafePass</code> で、色・深度・法線のバッファを取り出しています。
+                C++ 側では Unity が作った D3D12 デバイスを借りて、Win32 API でゲームの上に重ねた透明なウィンドウへ、三角形1枚で描いています。
+                同じ仕組みで別のゲームに DLSS を載せようともしましたが、モーションベクターを強制的に出させることができず、そこで止まっています！
               </p>
               <p class="slide__links">
                 <a href="https://github.com/Geppetto-s-Puppet/PEAK-HLSL" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM9 4h1v1h-1zM1 5h1v1h-1zM8 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1z"/></svg>GitHub</a>
-                <a href="https://github.com/Geppetto-s-Puppet/DoronkoWanko_DLSS" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h5v1h-5zM1 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h5v1h-5zM1 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM1 5h3v1h-3zM5 5h1v1h-1zM7 5h1v1h-1zM3 6h1v1h-1zM7 6h1v1h-1zM3 7h5v1h-5z"/></svg><span data-en="Same idea: DLSS">同系統: DLSS 実装</span></a>
+                <a href="https://github.com/Geppetto-s-Puppet/DoronkoWanko_DLSS" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0h6v1h-6zM0 1h6v1h-6zM0 2h2v1h-2zM4 2h2v1h-2zM0 3h2v1h-2zM4 3h6v1h-6zM0 4h2v1h-2zM4 4h6v1h-6zM0 5h6v1h-6zM8 5h2v1h-2zM0 6h6v1h-6zM8 6h2v1h-2zM4 7h2v1h-2zM8 7h2v1h-2zM4 8h6v1h-6zM4 9h6v1h-6z"/></svg><span data-en="Related work">別系統</span></a>
               </p>
             </div>
           </article>
@@ -277,11 +277,10 @@
             </div>
             </div>
             <div class="slide__body">
-              <p class="slide__d" data-en="Teaching Minecraft zombies how to actually hunt. Zombies share sighting information through a blackboard, flank you, climb walls, bring hounds, and raid your pantry — they even check how fresh the food is. Pathfinding, target selection, stalking, breaching and population scaling. Six custom navigators and fourteen Mixins replacing vanilla behaviour, written in Java with a native component, plus a self-test, a speed calibration pass and a test arena.">
-                Minecraft のゾンビに「狩り」をさせる。共有ブラックボードで索敵情報を配り、側面に回り込み、壁を登り、犬を連れ、
-                食料の鮮度まで見て貯蔵庫を狙う。ナビゲーションを6種類自前で書き、
-                Mixin 14枚でバニラの挙動を差し替えています。
-                経路探索、標的選択、待ち伏せ、壁の突破、個体数のスケーリングまで。Java とネイティブコンポーネントで書いています。自己診断・速度較正・テストアリーナ付き。
+              <p class="slide__d" data-en="A server-side Fabric mod that turns Minecraft zombies into enemies that seriously hunt you! Instead of each one finding its own path, the whole horde gets a single map (a flow field), computed on the GPU with CUDA. With 1,000 zombies, a tick runs about 4x faster and pathfinding about 29x faster. There are seven enemy types: they share information and flank, climb walls, bring hounds, and even go for your food stores. Written in Java with 33 Mixins and a CUDA kernel, connected through the FFM API!">
+                Minecraft のゾンビを、本気で狩りに来る敵に作り変える、Fabric のサーバーサイド MOD です！ 1体ずつ道を探すかわりに、群れ全体へ1枚の地図（フローフィールド）を配り、その計算を CUDA で GPU に任せています。
+                ゾンビ1,000体で、1ティックの処理が約4倍、道探しは約29倍速くなりました。
+                敵は7種類いて、情報を共有して回り込み、壁を登り、犬を連れ、食料の貯蔵庫まで狙ってきます。Java と Mixin 33個、CUDA のカーネルで書いていて、両者は FFM API でつないでいます！
               </p>
               <p class="slide__links">
                 <a href="https://github.com/Geppetto-s-Puppet/SKULL-MC26.2" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM9 4h1v1h-1zM1 5h1v1h-1zM8 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1z"/></svg>GitHub</a>
@@ -308,12 +307,10 @@
             </div>
             </div>
             <div class="slide__body">
-              <p class="slide__d" data-en="All-in-one photorealism pack for Garry's Mod. Pushes a 2006 game toward the look of Unrecord or BodyCam. I ported ReShade .fx to .hlsl, compiled it to ps20b.vcs, and bundled CAS + Curved Levels post-processing with noise-based hand shake, weapon sway and realistic fall damage. It passed 100 likes on the Workshop, and after the release I got in touch with the author of GShader Library, and was appointed admin of the Japanese forum of the Garry's Mod shader community.">
-                Garry's Mod 用オールインワン写実化パック。2006年のゲーム画面を、Unrecord や BodyCam のようなフォトリアル映像に寄せる。
-                ReShade の .fx を .hlsl に起こして ps20b.vcs へコンパイルし、CAS と Curved Levels の
-                ポストプロセス、ノイズベースの手ブレと武器スウェイ、落下ダメージの現実化までを一体に。
-                Workshop では100を超える「いいね」をもらい、公開後に GShader Library の作者とコンタクトが生まれて、
-                シェーダーコミュニティの JP フォーラム管理人を任されました。
+              <p class="slide__d" data-en="An addon that makes Garry's Mod look like body-camera footage! I ported ReShade .fx effects to .hlsl, compiled them to ps20b.vcs, and apply CAS and Curved Levels as post-processing. It also adds noise-based camera shake, weapon sway and realistic fall damage. More than 1,100 people subscribe to it on the Workshop, and it led to my being made admin of the GShader Library JP forum!">
+                Garry's Mod を、ボディカメラ映像のような見た目に変えるアドオンです！ ReShade の <code>.fx</code> を <code>.hlsl</code> に起こして <code>ps20b.vcs</code> にコンパイルし、CAS と Curved Levels の後処理をかけています。
+                ノイズを使った手ブレと武器の揺れ、落下ダメージの現実化も入れました。
+                Workshop では1,100人以上に登録してもらっていて、これがきっかけで GShader Library の JP フォーラム管理人を任されています！
               </p>
               <p class="slide__links">
                 <a href="https://github.com/Geppetto-s-Puppet/into-the-reality" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM9 4h1v1h-1zM1 5h1v1h-1zM8 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1z"/></svg>GitHub</a>
@@ -338,12 +335,10 @@
             </div>
             </div>
             <div class="slide__body">
-              <p class="slide__d" data-en="Rewriting discrete logic as differentiable real-valued formulas. A library that rewrites AND / OR / XOR, comparisons and branching as smooth formulas over the reals, using a single primitive: kappa(x/ξ) = tanh(x/ξ). As ξ→0 it becomes exact discrete logic; for ξ>0 it is a differentiable relaxation. I verified by hand that the same tanh shows up in heat kernels, Fermi distributions, kink solitons, hyperbolic geometry and information geometry. 110 tests, checked against Fermi-Dirac distributions to machine precision and against the energy of φ⁴ kink solitons. Published on PyPI.">
-                離散論理を、微分可能な実数の式に書き直す。<code>kappa(x/ξ) = tanh(x/ξ)</code> という唯一の基本ブロックだけで、AND / OR / XOR や
-                比較演算、場合分けを「実数上の滑らかな式」として書き直すライブラリ。
-                ξ→0 で厳密な離散論理に、ξ&gt;0 で微分可能な緩和になります。
-                同じ tanh が熱核・フェルミ分布・キンクソリトン・双曲幾何・情報幾何に共通して現れることを、
-                手を動かして検証しながら積み上げました。テストは110本。フェルミ・ディラック分布とは機械精度で、φ⁴ キンクソリトンのエネルギーとも照合しています。PyPI で公開済み。
+              <p class="slide__d" data-en="A Python library that rewrites logic operations as smooth, differentiable formulas! Using tanh(x/ξ) as the only building block, it assembles AND, OR, comparisons and case splits. As ξ goes to 0 you get the original logic back; make it larger and everything becomes differentiable, so with the PyTorch backend it can be trained by gradient descent. I checked by hand that the same tanh shows up in the Fermi distribution, kink solitons and information geometry. About 900 tests, and it is published on PyPI!">
+                論理演算を、微分できるなめらかな式に書き直す Python ライブラリです！ <code>tanh(x/ξ)</code> ひとつを部品にして、AND や OR、比較、場合分けを組み立てます。
+                ξ を 0 に近づけると元の論理に戻り、大きくすると微分できるようになるので、PyTorch のバックエンドを使って勾配降下で学習させられます。
+                同じ tanh がフェルミ分布やキンクソリトン、情報幾何にも出てくることを、手を動かして確かめました。テストは約900本、PyPI で公開しています！
               </p>
               <p class="slide__links">
                 <a href="https://github.com/Geppetto-s-Puppet/kappalogic" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM9 4h1v1h-1zM1 5h1v1h-1zM8 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1z"/></svg>GitHub</a>
@@ -713,8 +708,8 @@
   </div>
 </footer>
 
-<script src="assets/js/tween.js?v=47"></script>
-<script src="assets/js/scene.js?v=47"></script>
-<script src="assets/js/main.js?v=47"></script>
+<script src="assets/js/tween.js?v=51"></script>
+<script src="assets/js/scene.js?v=51"></script>
+<script src="assets/js/main.js?v=51"></script>
 </body>
 </html>
