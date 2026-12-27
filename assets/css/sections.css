@@ -321,6 +321,25 @@
   transition:transform .25s var(--e-back);
 }
 .stn__shots img:hover{transform:translateY(-4px)}
+.stn__shots img,.gal img{cursor:zoom-in}
+
+/* 写真を押すと、画面いっぱいに広げて見せる */
+.lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+  padding:24px;background:color-mix(in srgb,var(--line) 86%,transparent);cursor:zoom-out}
+.lb.is-open{display:flex}
+.lb__frame{position:relative;display:flex;max-width:100%;max-height:100%}
+.lb img{max-width:100%;max-height:calc(100vh - 88px);max-height:calc(100dvh - 88px);width:auto;height:auto;display:block;
+  background:var(--paper);box-shadow:0 0 0 4px var(--paper),0 0 0 8px var(--edge)}
+.lb img.is-small{image-rendering:pixelated}
+/* 閉じるボタンは、写真の右上の角にのせる（窓の × と同じ場所） */
+.lb__x{position:absolute;top:-20px;right:-20px;width:40px;height:40px;font-size:var(--t-md);line-height:1;
+  display:grid;place-items:center;
+  background:var(--accent);color:var(--paper);box-shadow:0 0 0 4px var(--paper),0 0 0 8px var(--edge);cursor:pointer}
+@media (max-width:640px){.lb{padding:28px 24px}.lb__x{top:-16px;right:-12px}}
+
+/* 週の予定：曜日・時刻・内容を欄に分けて、｜の位置をそろえる */
+.sched{display:grid;grid-template-columns:auto auto 1fr;column-gap:14px;row-gap:2px}
+@media (max-width:640px){.sched{grid-template-columns:auto 1fr;column-gap:10px}.sched>span:nth-child(3n){grid-column:1/-1;margin-bottom:6px}}
 
 /* 趣味 */
 .art-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 24px}
@@ -330,16 +349,35 @@
 .hobby__card p{margin-top:10px;font-size:var(--t-xs);line-height:1.8;color:var(--ink)}
 
 /* 自作の絵 */
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;align-items:start}
-.gal{background:var(--paper);padding:12px;
-  box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge),
-             4px 8px 0 var(--shade),8px 4px 0 var(--shade)}
-.gal img{width:100%;height:auto;image-rendering:auto;box-shadow:0 0 0 2px color-mix(in srgb,var(--line) 20%,transparent)}
-.gal--sm{display:flex;flex-direction:column;justify-content:center}
-.gal--sm img{width:auto;max-width:160px;margin:0 auto;padding:20px;background:var(--paper-3)}
-.gal figcaption{margin-top:12px;padding:0 4px 4px}
-.gal figcaption b{display:block;font-weight:400;color:var(--accent);letter-spacing:.04em}
-.gal figcaption span{display:block;margin-top:2px;font-size:var(--t-xs);color:var(--ink-2);line-height:1.7}
+/* 壁にピンで留めた紙のように並べる。大きさも向きも、わざとそろえない */
+.gallery{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:36px 28px;padding:20px 8px 8px}
+.gal{
+  --rot:0deg;
+  position:relative;flex:0 1 300px;max-width:300px;
+  background:var(--paper);padding:12px 12px 10px;
+  transform:rotate(var(--rot));
+  box-shadow:0 0 0 2px var(--edge),6px 8px 0 0 color-mix(in srgb,var(--line) 28%,transparent);
+  transition:transform .3s var(--e-back),box-shadow .3s;
+}
+.gal:nth-child(4n+1){--rot:-2.5deg}
+.gal:nth-child(4n+2){--rot:1.8deg;margin-top:22px}
+.gal:nth-child(4n+3){--rot:-1.2deg;margin-top:8px}
+.gal:nth-child(4n+4){--rot:2.6deg;margin-top:30px}
+.gal:hover,.gal:focus-within{transform:rotate(0deg) translateY(-6px);z-index:2;
+  box-shadow:0 0 0 2px var(--edge),10px 14px 0 0 color-mix(in srgb,var(--line) 28%,transparent)}
+/* 画びょう（ドットの丸） */
+.gal::before{
+  content:"";position:absolute;left:50%;top:-10px;width:16px;height:16px;margin-left:-8px;z-index:1;
+  background:var(--pink);clip-path:var(--dot,circle(50%));
+  filter:drop-shadow(2px 3px 0 color-mix(in srgb,var(--line) 45%,transparent));
+}
+.gal:nth-child(3n+2)::before{background:var(--accent)}
+.gal:nth-child(3n)::before{background:var(--sun)}
+.gal img{width:100%;height:auto;display:block;image-rendering:auto}
+.gal--sm{flex-basis:244px;max-width:244px}
+.gal--sm img{padding:14px;background:var(--paper-3)}
+.gal--w{flex-basis:274px;max-width:274px}
+.gal figcaption{margin-top:10px;padding:0 2px 2px;text-align:center;font-size:var(--t-xs);color:var(--ink);line-height:1.6;letter-spacing:0;white-space:nowrap}
 .sec-lead--end{margin-top:28px;margin-bottom:0}
 
 /* ══════════ 06 CONTACT ══════════ */
@@ -362,8 +400,6 @@
   box-shadow:0 -4px 0 var(--hi),0 4px 0 var(--hi),-4px 0 0 var(--hi),4px 0 0 var(--hi),
              0 0 0 4px color-mix(in srgb,var(--line) 25%,transparent)}
 .postcard__stamp canvas{width:64px;height:80px}
-.postcard__stamp::after{content:"AIR";position:absolute;left:0;right:0;bottom:-22px;text-align:center;
-  font-size:var(--t-xs);letter-spacing:.24em;color:var(--ink-2)}
 .postcard__lead{margin:12px 0 28px;line-height:2}
 .links{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 28px;margin-bottom:24px}
 
@@ -395,6 +431,8 @@
   transform:translate3d(0,var(--ty),0);
   box-shadow:0 -4px 0 var(--paper),0 4px 0 var(--paper),-4px 0 0 var(--paper),4px 0 0 var(--paper);
 }
+/* TOP は画面の右端へ（文の列からは外す） */
+@media (min-width:641px){.totop{position:absolute;right:28px;top:50%;margin-top:-22px}}
 
 /* ══════════ レスポンシブ ══════════ */
 @media (max-width:1240px){
@@ -412,7 +450,6 @@
   .slide{grid-template-columns:minmax(0,48%) minmax(0,1fr);gap:20px}
   .inv{grid-template-columns:1fr}
   .inv__desc{position:sticky;bottom:24px;top:auto}
-  .gallery{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:1000px){
   .status{grid-template-columns:1fr}
@@ -490,7 +527,10 @@
   .stn__shots{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
   .stn__shots img{height:72px;flex:none}
 
-  .gallery{grid-template-columns:1fr;gap:20px}
+  .gallery{gap:30px 14px;padding:16px 0 0}
+  .gal{flex-basis:calc(50% - 10px);max-width:calc(50% - 10px);padding:8px 8px 6px}
+  .gal--sm{flex-basis:calc(42% - 10px);max-width:calc(42% - 10px)}
+  .gal figcaption{font-size:11px;margin-top:6px;white-space:normal}
   .links{grid-template-columns:1fr}
   .avail__l>div{flex-direction:column;gap:4px}
   .avail__l dt{width:auto}

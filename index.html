@@ -21,10 +21,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link rel="preload" href="assets/fonts/PixelMplus10-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=66">
-<link rel="stylesheet" href="assets/css/base.css?v=66">
-<link rel="stylesheet" href="assets/css/components.css?v=66">
-<link rel="stylesheet" href="assets/css/sections.css?v=66">
+<link rel="stylesheet" href="assets/css/tokens.css?v=90">
+<link rel="stylesheet" href="assets/css/base.css?v=90">
+<link rel="stylesheet" href="assets/css/components.css?v=90">
+<link rel="stylesheet" href="assets/css/sections.css?v=90">
 </head>
 
 <body>
@@ -395,7 +395,7 @@
       <table class="cv__t"><tbody>
         <tr><th data-en="student years">学生期</th><td data-en="Christmas event sales staff (3 months)|/ then re-hired by the store manager as izakaya floor staff in Nakasu, Fukuoka">クリスマスイベント 販売スタッフ（3ヶ月）<small>／ 店長の誘いで、中洲の居酒屋スタッフとして再雇用</small></td></tr>
         <tr><th>2024.06<br>—2025.03</th><td data-en="Kyoritsu Maintenance Co., Ltd. — student dormitory staff, meal service support (part-time). Negotiated the role directly with the dorm manager. Left at the end of contract.">共立メンテナンス株式会社 学生寮スタッフ（寮食補助・パート）<small>／ 寮長に直接交渉して着任。契約期間満了により退職</small></td></tr>
-        <tr class="is-now"><th>2025.09</th><td data-en="Bartender in Shimotori, Kumamoto (part-time)">熊本市下通にてバーテンダー（アルバイト）</td></tr>
+        <tr class="is-now"><th>2025.09</th><td data-en="Bartender in Shimotori, Kumamoto (part-time; my main work comes first, so I cover shifts when they are short-staffed)">熊本市下通にてバーテンダー（アルバイト、本業優先で足りない日のヘルプ要員）</td></tr>
         <tr><th>2026.03</th><td data-en="Received an offer from an AI &amp; automation consulting company in Roppongi, Tokyo — declined it, and chose to build deeper expertise first">六本木の AI&amp;自動化コンサル企業より内定 <small>／ 辞退し、より専門的な知識を身に付けることにしました</small></td></tr>
         <tr class="is-now"><th>2026.07<br>—現在</th><td data-en="Founder of METAL GARDEN (sole proprietorship). Under contract with asonova Inc. (listed on the Tokyo Stock Exchange, part of the Aeon Fantasy group), I do contract software development and English teaching! Lately I have mostly been designing and building Minecraft Education behaviour packs and custom worlds to client specifications!">個人事業「METAL GARDEN」代表 <small>／ 株式会社 asonova（東証上場・イオンファンタジー傘下）と業務委託契約中で、ソフトウェアの受託開発と英語指導をしています！ 最近は特に、クライアント仕様の Minecraft Education 版ビヘイビアパックやカスタムワールドを設計・実装しています！</small></td></tr>      </tbody></table>
     </div>
@@ -424,8 +424,6 @@
       <span class="sec-rule"></span>
     </div>
 
-    <p class="sec-lead" data-rv data-en="From here down it stops being a résumé. This is the part that explains why.">ここから下は履歴書ではありません。なぜそうなったか、の話です。</p>
-
     <ol class="line">
 
       <li class="stn" data-rv>
@@ -433,11 +431,15 @@
         <span class="stn__dot"></span>
         <div class="stn__body frame">
           <h3 data-en="Born in Kumamoto">熊本で生まれる</h3>
-          <p data-en="My mother is Romanian, so I visited her home country several times as a child. What stayed with me most was how hard the travel was — we once waited two days at an airport. I loved making things from the start: I invented games in my notebooks and out on the playground.">
+          <p data-en="My mother is Romanian, so I visited her home country several times as a child. What stayed with me most was how hard the travel was — we once waited two days at an airport. I loved making things from the start: I invented games in my notebooks and out on the playground. While everyone else was excited about football and dragons, I was the kind of boy who rewrote SCP articles into my own notebook.">
             母がルーマニア人ということもあり、幼少期には何度か母国を訪れています。
             強く残っているのは移動の大変さで、空港で2日ほど待機したこともあるほど、道のりは長く険しいものでした。
             幼い頃から創造が好きで、自由帳や運動場でゲームを自作して遊ぶのが大好きでした。
+            みんながサッカーやドラゴンの話題で盛り上がってるときに、ひとりで SCP の記事をノートにまとめ直すような少年でした。
           </p>
+          <div class="stn__shots">
+            <img src="assets/img/log/2004-a.jpg" data-full="assets/img/log/2004-a-full.jpg" alt="子どものころの自由帳。武器の進化表、陣地の地図、敵の種類の絵、能力の仕様、開発の記録などが手書きで並んでいる">
+          </div>
         </div>
       </li>
 
@@ -446,10 +448,12 @@
         <span class="stn__dot"></span>
         <div class="stn__body frame">
           <h3 data-en="First plugin, cheats and decompilation">はじめてのプラグイン制作 ／ チートとデコンパイル</h3>
-          <p data-en="With an interpreted language I had somehow picked up, I fell deep into modding Minecraft. I started from LAN hosting, opened ports with UPnPCJ, moved to a server wrapper with a rich API, and listed the server on online forums.">
+          <p data-en="With an interpreted language I had somehow picked up, I fell deep into modding Minecraft. I started from LAN hosting, opened ports with UPnPCJ, moved to a server wrapper with a rich API, and listed the server on online forums. Running a gun server was what brought people in, and it taught me where players draw the line between 'my own fault' and 'unfair'! I also kept thinking about weapon balance, and about how to make a map fun as an FPS rather than just impressive as a build!">
             いつのまにか覚えたインタプリタ言語で、Minecraft の改造にのめり込みました。
             LAN 公開から始め、UPnPCJ でのポート開放、API が豊富なサーバーラッパーを導入するなどして、
             ネットフォーラムに掲載しました。
+            銃鯖を運営したのがキッカケで人が集まり、プレイヤーにとっての「自己責任」と「理不尽」の境目がどこにあるかを学びました！
+            他にも、銃のバランシングや、マップを「建築がすごいだけ」じゃなく「FPS としておもしろく」する方法を考え続けました！
           </p>
           <div class="stn__shots">
             <img src="assets/img/log/2011-a.png" alt="当時の Minecraft サーバーの画面。インベントリと、ミニゲーム「フレンドリー・ファイア」のチャット表示">
@@ -464,10 +468,10 @@
         <span class="stn__dot"></span>
         <div class="stn__body frame">
           <h3 data-en="University of Montana exchange programme">モンタナ大学 留学プログラム 修了</h3>
-          <p data-en="After passing EIKEN Grade Pre-1 in my first year of high school, I put myself into the all-year vocabulary tests and UNICEF volunteer work, and was selected as a prefectural delegate for the ELI programme. COVID moved it online, but I kept up in a multinational group debating entirely in English and finished the joint project. On the way home my mother asked what I wanted. I did not point at a new computer — I pointed at a second-hand oscilloscope.">
+          <p data-en="After passing EIKEN Grade Pre-1 in my first year of high school, I put myself into the all-year vocabulary tests and UNICEF volunteer work, and was selected as a prefectural delegate for the ELI programme! COVID moved it online, but I kept up in a multinational group debating entirely in English and finished the joint project. On the way home my mother asked what I wanted. I did not point at a new computer — I pointed at a second-hand oscilloscope.">
             高校一年生で英検準一級を取得後、全学年の英単語テストやユニセフ主催のボランティア活動に注力し、
-            県代表の派遣学生として ELI プログラムに選抜されました。
-            コロナ禍によりオンラインの受講となるも、多国籍な環境下、全編英語の議論に粘り強く対応し、共同プロジェクトを完遂。
+            県代表の派遣学生として ELI プログラムに選抜されました！
+            コロナ禍によりオンラインの受講となるも、多国籍な環境下、全編英語の議論に粘り強く対応し、共同プロジェクトを完遂しました。
             帰宅中、母から「なにがほしい？」と訊かれた私は、新品のパソコンではなく、なぜか咄嗟に中古のオシロスコープを指しました。
           </p>
           <div class="stn__shots">
@@ -483,11 +487,11 @@
         <span class="stn__dot"></span>
         <div class="stn__body frame">
           <h3 data-en="High school, and being the strongest">高校時代 ／ 「最強になること」</h3>
-          <p data-en="Back then my top priority was to be the strongest in a game. The more I understood what actually decides a match, the harder I pushed on exactly that. Kill/death ratio of 47 in BananaShooter, first place in the Bolt Cup, a record 79-win streak in Hypixel PVP, S-rank completion in ULTRAKILL and Cuphead. The result: banned from most tournaments, avoided by friends, and accused of cheating so routinely that I kept screen sharing on at all times. Around this time I was also learning analytical mechanics and differential topology from Associate Professor Hiro Shimoyama at the University of Mississippi.">
+          <p data-en="Back then my top priority was to be the strongest in a game. The more I understood what actually decides a match, the harder I pushed on exactly that. Kill/death ratio of 47 in BananaShooter, first place in the Bolt Cup, a record 79-win streak in Hypixel PVP, S-rank completion in ULTRAKILL and Cuphead! The result: banned from most tournaments, avoided by friends, and accused of cheating so routinely that I kept screen sharing on at all times. Around this time I was also learning analytical mechanics and differential topology from Associate Professor Hiro Shimoyama at the University of Mississippi.">
             当時の私が最優先していたのは、ゲームで「最強になること」でした。
-            何が勝敗を左右するか理解するにつれ、それを徹底的に突き詰めるように。
+            何が勝敗を左右するか分かってくるにつれて、それを徹底的に突き詰めるようになりました。
             BananaShooter ではキルレシオ47、ボルトカップでは優勝、Hypixel の PVP では連続79勝で記録を更新、
-            ULTRAKILL や CupHead では S ランクコンプリート。
+            ULTRAKILL や CupHead では S ランクをコンプリートしました！
             結果、ほとんどの大会で出禁になり、チート疑惑はもはや日常だったので、画面共有はいつでも常備していました。
             この頃、ミシシッピ大学の下山ひろ准教授から、解析力学と微分位相幾何を教わっていました。
           </p>
@@ -505,14 +509,14 @@
         <span class="stn__dot"></span>
         <div class="stn__body frame">
           <h3 data-en="Game planner course, and two years in Hakata">専門学校 ／ 博多での2年間</h3>
-          <p data-en="Having run communities for a long time, my strength is seeing the whole picture and then moving correctly inside it. Because I have done hosting, coding, debugging, level design, modelling and balancing myself, I can feel where the bottleneck will be. I picked up the basics of proposals, specifications, scenario writing and business manners — then left to find somewhere I could go deeper. On the side I released Lagrantica, a 2D logic-gate puzzle game, on unityroom, built a music bot for my own Discord server, and used Docker to reproduce a friend's PC environment. Around this time my game commentary passed 200,000 views without relying on drama or clickbait.">
-            長らくコミュニティ主をしている私の強みは、全体像を把握した上で適切に動くこと。
+          <p data-en="Having run communities for a long time, my strength is seeing the whole picture and then moving correctly inside it. Because I have done hosting, coding, debugging, level design, modelling and balancing myself, I can feel where the bottleneck will be. I picked up the basics of proposals, specifications, scenario writing and business manners — then left to find somewhere I could go deeper. On the side I released Lagrantica, a 2D logic-gate puzzle game, on unityroom, built a music bot for my own Discord server, and used Docker to reproduce a friend's PC environment. Around this time my game commentary passed 200,000 views without relying on drama or clickbait!">
+            長らくコミュニティ主をしている私の強みは、全体像を把握した上で適切に動けることです。
             ホスティングからコーディング、デバッグ、レベルデザイン、モデリング、バランシングまでこなしてきた経験から、
             どの工程がボトルネックになるかを直感的に察知できます。
-            企画書や仕様書、シナリオ作成の基本、ビジネスマナーなどを押さえ、より深く学べる環境を目指して中退。
+            企画書や仕様書、シナリオ作成の基本、ビジネスマナーなどを押さえ、より深く学べる環境を目指して中退しました。
             合間に、unityroom で論理素子をつなげて遊ぶ 2D ゲーム「Lagrantica」を公開したり、Discord の自鯖向け音楽 BOT を作ったり、
             Docker で友人の PC 環境を再現したりもしていました。
-            この頃、炎上や暴露に頼らないゲーム実況で20万再生を超えました。
+            この頃、炎上や暴露に頼らないゲーム実況で20万再生を超えました！
           </p>
           <div class="stn__shots">
             <img src="assets/img/log/2023-e.png" alt="ゲーム実況チャンネルのアナリティクス画面。視聴回数20.0万、総再生時間9,519.8時間">
@@ -529,9 +533,9 @@
           <h3 data-en="Dormitory kitchen, and back to Kumamoto">学生寮の寮食補助、そして熊本へ</h3>
           <p data-en="For about a year after leaving school I kept running game servers while negotiating directly with the manager of the dormitory I lived in, and joined its meal service. I left in March 2025 at the end of my contract, moved back to my family home in Kumamoto, and got a semi-medium vehicle licence in July 2025 as a first step toward job hunting. Since then I have been tending bar in Shimotori, Kumamoto.">
             中退後の約一年間は、ゲームサーバーの運営を続けながら、当時居住していた寮の寮長に直接交渉し、
-            寮食のスタッフとして従事させていただきました。2025年3月に、契約期間満了をもって退職。
-            実家のある熊本に戻って就職活動の準備を本格化させ、その一歩として2025年7月に準中型免許を取得。
-            それから現在まで、熊本市の下通でバーテンダーのアルバイトをしております。
+            寮食のスタッフとして働かせてもらいました！2025年3月に、契約期間満了をもって退職しました。
+            実家のある熊本に戻って就職活動の準備を本格化させ、その一歩として2025年7月に準中型免許を取得しました。
+            それから現在まで、熊本市の下通でバーテンダーのアルバイトをしています。
           </p>
           <div class="stn__shots">
             <img src="assets/img/log/2024-b.png" alt="寮食の定食と、抱えられた白い小型犬">
@@ -545,11 +549,11 @@
         <span class="stn__dot"></span>
         <div class="stn__body frame">
           <h3 data-en="METAL GARDEN, and now">METAL GARDEN、そして現在</h3>
-          <p data-en="I re-enrolled at The Open University of Japan on the Information Course, and started my own business under the name METAL GARDEN: an online English tutor who teaches through programming and Minecraft. I keep a separate business account, my business plan has been approved, and I am running it inside my parents' dependent allowance. Next I want to take on problems at team scale.">
-            放送大学の情報コースに入り直し、「METAL GARDEN」という屋号で個人事業をはじめました。
+          <p data-en="I re-enrolled in the Information Course at the Open University of Japan and started a sole proprietorship under the name METAL GARDEN! I teach English online through programming and Minecraft. I filed my business registration and blue-return application, and submitted a business plan to the bank to open a business account. For now I am working hard while staying within my parent's dependant status. Next, I want to take on problems at team scale!">
+            放送大学の情報コースに入り直し、「METAL GARDEN」という屋号で個人事業をはじめました！
             プログラミングと Minecraft を通したオンライン英語講師です。
-            事業用の口座を分け、事業計画書も通っていて、いまは親の扶養内でなんとかがんばっています。
-            これからはチーム規模での課題解決に挑みたい。
+            開業届と青色申告の届けを出し、銀行には事業計画書を出して、事業用の口座も開きました。
+            いまは親の扶養内でなんとかがんばっています。これからは、チーム規模での課題解決に挑みたいです！
           </p>
         </div>
       </li>
@@ -565,87 +569,47 @@
 
     <div class="gallery" data-rv data-rv-d="60">
       <figure class="gal gal--w">
-        <img src="assets/img/gallery/birthday-art.jpg" alt="ふたりの人物とハートを描いたイラスト">
-        <figcaption>
-          <b data-en="Drawn for our anniversary">彼女との記念日に描いた絵</b>
-          <span data-en="We have been together for two years.">2年つきあっています。</span>
-        </figcaption>
-      </figure>
-
-      <figure class="gal gal--w">
         <img src="assets/img/gallery/birthday-2.jpg" alt="ふたりのデフォルメキャラを描いたイラスト「ALEX ♡ YUKA」">
-        <figcaption>
-          <b data-en="Drawn for my partner's birthday">彼女の誕生日に描いた絵</b>
-          <span data-en="The one on the left is me.">左が自分です。</span>
-        </figcaption>
+        <figcaption data-en="Drawn for our first anniversary">一年記念日の絵</figcaption>
       </figure>
 
       <figure class="gal gal--w">
-        <img src="assets/img/gallery/character.jpg" alt="長い金髪に黒い上着のキャラクターを描いたイラスト">
-        <figcaption>
-          <b data-en="My original character">オリジナルキャラクター</b>
-          <span data-en="A blonde woman I keep coming back to. CLIP STUDIO PAINT.">よく描く金髪のお姉さん。CLIP STUDIO PAINT。</span>
-        </figcaption>
-      </figure>
-
-      <figure class="gal gal--w">
-        <img src="assets/img/gallery/oc-gomafu.jpg" alt="棒付きキャンディをくわえた金髪の女性を描いたイラスト">
-        <figcaption>
-          <b>ごまふのあざらし</b>
-          <span data-en="From when I was posting on Pixiv. I had blonde hair myself back then.">Pixiv に上げていた絵。自分も金髪にしていた時期があります。</span>
-        </figcaption>
-      </figure>
-
-      <figure class="gal gal--sm">
-        <img src="assets/img/gallery/iq500.png" alt="眼鏡と猫耳の女の子に IQ-500 と書かれた絵文字">
-        <figcaption>
-          <b>IQ-500</b>
-          <span data-en="An emoji I had added to a Discord server.">サーバーに追加してもらった絵文字。</span>
-        </figcaption>
-      </figure>
-
-      <figure class="gal gal--sm">
-        <img src="assets/img/gallery/bihami.png" alt="明るい髪をまとめた、黒い上着のデフォルメキャラクター" width="320" height="420" loading="lazy">
-        <figcaption>
-          <b>ビハ美</b>
-          <span data-en="A character I drew.">自分で描いたキャラクター。</span>
-        </figcaption>
+        <img src="assets/img/gallery/birthday-art.jpg" alt="ふたりの人物とハートを描いたイラスト">
+        <figcaption data-en="Drawn for our second anniversary">二年記念日の絵</figcaption>
       </figure>
 
       <figure class="gal gal--sm">
         <img src="assets/img/gallery/bihako.png" alt="猫耳のフードをかぶった、長い髪のデフォルメキャラクター" width="320" height="382" loading="lazy">
-        <figcaption>
-          <b>ビハ子</b>
-          <span data-en="A character I drew.">自分で描いたキャラクター。</span>
-        </figcaption>
+        <figcaption data-en="Drawn for a music video">MV用に描きました</figcaption>
       </figure>
 
-      <figure class="gal gal--w">
-        <img src="assets/img/gallery/plushies.jpg" alt="クリーパーやゾンビのぬいぐるみ、フィギュアや漫画が並んだ棚">
-        <figcaption>
-          <b data-en="The shelf at home">家にあるぬいぐるみたち</b>
-          <span data-en="Minecraft has been next to me for many years, in one form or another.">Minecraft とは、かたちを変えて長年つきあっています。</span>
-        </figcaption>
+      <figure class="gal gal--sm">
+        <img src="assets/img/gallery/bihami.png" alt="明るい髪をまとめた、黒い上着のデフォルメキャラクター" width="320" height="420" loading="lazy">
+        <figcaption data-en="I used to have blond hair too">自分も金髪にしてました</figcaption>
       </figure>
 
       <figure class="gal gal--w">
         <img src="assets/img/gallery/r25-1.jpg" alt="港に停めたマットブラックの YZF-R25">
-        <figcaption>
-          <b data-en="YZF-R25, matte black">YZF-R25 マットブラック</b>
-          <span data-en="Motorcycle licence and a semi-medium truck licence, so I can move myself and my gear.">普通自動二輪と準中型を持っているので、自分も荷物も自分で運べます。</span>
-        </figcaption>
+        <figcaption data-en="My partner (cold in winter, though)">相棒(冬は寒いけど)</figcaption>
       </figure>
 
       <figure class="gal gal--w">
         <img src="assets/img/gallery/r25-2.jpg" alt="海辺に停めたバイクと、手前に写る手">
-        <figcaption>
-          <b data-en="Somewhere by the sea">海のちかくのどこか</b>
-          <span data-en="Good place to ride.">走るのにいい場所です。</span>
-        </figcaption>
+        <figcaption data-en="By the sea (still cold)">海辺(やっぱり寒い)</figcaption>
+      </figure>
+
+      <figure class="gal gal--w">
+        <img src="assets/img/gallery/plushies.jpg" alt="クリーパーやゾンビのぬいぐるみ、フィギュアや漫画が並んだ棚">
+        <figcaption data-en="So many things I love">だいすきがいっぱい</figcaption>
+      </figure>
+
+
+      <figure class="gal gal--sm">
+        <img src="assets/img/gallery/iq500.png" alt="眼鏡と猫耳の女の子に IQ-500 と書かれた絵文字">
+        <figcaption data-en="A drawing I was given">プレゼントされた絵</figcaption>
       </figure>
     </div>
 
-    <p class="sec-lead sec-lead--end" data-rv data-en="More to come — the dojo, for one.">道場の写真とかも、そのうち載せます。</p>
 
   </div>
 </section>
@@ -666,9 +630,9 @@
     <div class="avail frame" data-rv>
       <h3 class="avail__h" data-en="AVAILABILITY">いまの稼働</h3>
       <dl class="avail__l">
-        <div><dt data-en="Start date">入社時期</dt><dd data-en="Handing over my current work takes about a month, but sooner is better for me. If you want to pull me in, I am very much available.">現業務の引き継ぎに1ヶ月ほどかかりますが、早いほうがありがたいです。引き抜いてくださる方、絶賛募集中！</dd></div>
-        <div><dt data-en="Weekly">週の予定</dt><dd data-en="Mon / Wed / Fri 18:00–22:00 — MMA training (movable if needed)|Tue / Thu / Sat 17:00–21:00 — online English lessons">月・水・金 18:00〜22:00 ｜ MMA の練習（必要なら動かせます）<br>火・木・土 17:00〜21:00 ｜ オンライン英語講師</dd></div>
-        <div><dt data-en="Location">勤務地</dt><dd data-en="I would prefer fully remote, but I can relocate — on the condition that living together with my partner is acceptable.">フルリモートを希望しますが、引っ越しも可能です。ただし、パートナーとの同居が条件になります！</dd></div>
+        <div><dt data-en="Start date">入社時期</dt><dd data-en="Handing over my current work will take about a month, but the sooner the better.|University is flexible, so if you want to poach me — I am very much available!">現業務の引き継ぎに1ヶ月ほどかかりますが、早いほうがありがたいです。<br>大学は融通が利きますので、引き抜いてくださる方絶賛募集中！</dd></div>
+        <div><dt data-en="Weekly">週の予定</dt><dd data-en="Mon / Wed / Fri 18:00–22:00 — MMA practice (can be moved if needed)|Mon – Sat 12:00–16:00 — Contract work"><span class="sched"><span>月・水・金</span><span>18:00〜22:00</span><span>｜ MMA の練習（必要なら動かせます）</span><span>月〜土</span><span>12:00〜16:00</span><span>｜ 業務委託の仕事</span></span></dd></div>
+        <div><dt data-en="Location">勤務地</dt><dd data-en="I would prefer fully remote, but I can relocate anywhere, in Japan or abroad!|I will most likely be living with my partner, so let us talk through the details!">フルリモートを希望しますが、国内外問わずどこにでも引っ越し可能です！<br>パートナーと同居することになりそうなので、詳しくは相談させてください！</dd></div>
       </dl>
     </div>
 
@@ -676,20 +640,15 @@
       <div class="postcard__stamp" aria-hidden="true">
         <canvas class="thumb thumb--stamp" data-seed="7"></canvas>
       </div>
-      <p class="postcard__lead" data-en="Hiring, internships, joint projects, &quot;could you build this?&quot; —|anything is welcome. I usually reply within two days.">
-        選考・インターン・共同開発・「これ作りませんか」——<br>
-        なんでもどうぞ。だいたい二日以内に返信します。
+      <p class="postcard__lead" data-en="Hiring, internships, joint projects, 'shall we build this?' — anything is welcome!|I usually reply within two days!">
+        選考、インターン、共同開発、「これ作りませんか」など、なんでもどうぞ！<br>
+        だいたい二日以内に返信します！
       </p>
-      <!-- ⟨EDIT⟩ RESUME のリンクだけ未設定です -->
       <div class="links">
-        <a class="btn btn--wide btn--ico" href="mailto:403areku@gmail.com?subject=%E3%83%9D%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%AA%E3%82%AA%E3%82%92%E8%A6%8B%E3%81%A6%E3%81%94%E9%80%A3%E7%B5%A1" data-tw="press"><i class="ico" aria-hidden="true"><svg width="30" height="20" viewBox="0 0 12 8" shape-rendering="crispEdges"><g fill="currentColor"><rect x="0" y="0" width="12" height="1"/><rect x="0" y="7" width="12" height="1"/><rect x="0" y="1" width="1" height="6"/><rect x="11" y="1" width="1" height="6"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="4" width="4" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/></g></svg></i><span>MAIL</span></a>
+        <button class="btn btn--wide btn--ico" type="button" id="copyMail" data-copy="403areku@gmail.com" data-tw="press"><i class="ico" aria-hidden="true"><svg width="30" height="20" viewBox="0 0 12 8" shape-rendering="crispEdges"><g fill="currentColor"><rect x="0" y="0" width="12" height="1"/><rect x="0" y="7" width="12" height="1"/><rect x="0" y="1" width="1" height="6"/><rect x="11" y="1" width="1" height="6"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="4" width="4" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/></g></svg></i><span>MAIL</span></button>
         <a class="btn btn--wide" href="https://github.com/Geppetto-s-Puppet" target="_blank" rel="noopener" data-tw="press"><span>◆ GITHUB</span></a>
-        <a class="btn btn--wide" href="#" title="⟨EDIT⟩ 履歴書 / 職務経歴書へのリンク" data-tw="press"><span>§ RESUME</span></a>
+        <a class="btn btn--wide" href="CV.pdf" target="_blank" rel="noopener" data-tw="press"><span>§ RESUME</span></a>
       </div>
-      <p class="mailaddr">
-        <i class="ico" aria-hidden="true"><svg width="30" height="20" viewBox="0 0 12 8" shape-rendering="crispEdges"><g fill="currentColor"><rect x="0" y="0" width="12" height="1"/><rect x="0" y="7" width="12" height="1"/><rect x="0" y="1" width="1" height="6"/><rect x="11" y="1" width="1" height="6"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="4" width="4" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/></g></svg></i><span class="mailaddr__t">403areku@gmail.com</span>
-        <button class="mailaddr__c" id="copyMail" data-copy="403areku@gmail.com" data-tw="press"><span data-en="COPY">コピー</span></button>
-      </p>
       <p class="postcard__note" data-en="— thank you for reading this far. —">— ここまで見てくれて、ありがとうございました。 —</p>
     </div>
 
@@ -708,8 +667,8 @@
   </div>
 </footer>
 
-<script src="assets/js/tween.js?v=66"></script>
-<script src="assets/js/scene.js?v=66"></script>
-<script src="assets/js/main.js?v=66"></script>
+<script src="assets/js/tween.js?v=90"></script>
+<script src="assets/js/scene.js?v=90"></script>
+<script src="assets/js/main.js?v=90"></script>
 </body>
 </html>

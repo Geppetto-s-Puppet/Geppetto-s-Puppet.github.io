@@ -599,7 +599,48 @@
     });
   })();
 
-  /* ══════════ 16. TOP へ ══════════ */
+  /* ══════════ 16. 写真を押すと拡大 ══════════ */
+  (function lightbox() {
+    var imgs = $$('.stn__shots img, .gal img');
+    if (!imgs.length) return;
+    var box = document.createElement('div');
+    box.className = 'lb';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.innerHTML = '<div class="lb__frame"><img alt=""><button type="button" class="lb__x" aria-label="閉じる">×</button></div>';
+    document.body.appendChild(box);
+    var big = $('img', box), last = null;
+    function open(el) {
+      last = el;
+      big.alt = el.alt || '';
+      big.src = el.dataset.full || el.currentSrc || el.src;
+      /* 元が小さい写真は、ぼかさずドットのまま大きくする */
+      var small = !el.dataset.full && el.naturalWidth < 600;
+      big.classList.toggle('is-small', small);
+      big.style.width = small ? Math.min(el.naturalWidth * 4, innerWidth - 48) + 'px' : '';
+      box.classList.add('is-open');
+      $('.lb__x', box).focus();
+    }
+    function close() {
+      box.classList.remove('is-open');
+      big.removeAttribute('src');
+      if (last) last.focus();
+    }
+    imgs.forEach(function (el) {
+      el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+      el.addEventListener('click', function () { open(el); });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el); }
+      });
+    });
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && box.classList.contains('is-open')) close();
+    });
+  })();
+
+  /* ══════════ 17. TOP へ ══════════ */
   $('#toTop').addEventListener('click', function () {
     scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   });
