@@ -21,10 +21,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link rel="preload" href="assets/fonts/PixelMplus10-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=45">
-<link rel="stylesheet" href="assets/css/base.css?v=45">
-<link rel="stylesheet" href="assets/css/components.css?v=45">
-<link rel="stylesheet" href="assets/css/sections.css?v=45">
+<link rel="stylesheet" href="assets/css/tokens.css?v=47">
+<link rel="stylesheet" href="assets/css/base.css?v=47">
+<link rel="stylesheet" href="assets/css/components.css?v=47">
+<link rel="stylesheet" href="assets/css/sections.css?v=47">
 </head>
 
 <body>
@@ -214,14 +214,14 @@
             </div>
             </div>
             <div class="slide__body">
-              <p class="slide__d" data-en="Real-time screen space global illumination for Garry's Mod. A real-time SSGI post-processing addon: Visibility Bitmask (Therrien et al., 2023) for horizon-based indirect lighting, and the Edge-Avoiding À-Trous Wavelet Transform (Dammertz et al., 2010) as the denoiser. I read the papers and brought them down to DX9-era shaders myself.">
-                Garry's Mod のリアルタイム画面空間大域照明。Therrien ら (2023) の Visibility Bitmask をホライズンベース間接光に、
-                Dammertz ら (2010) の Edge-Avoiding À-Trous Wavelet をデノイザに使った、
-                リアルタイム SSGI のポストプロセスアドオン。
-                論文を読んで、DX9 世代のシェーダーに落とし込むところまでを自分でやりました。
+              <p class="slide__d" data-en="An addon that adds indirect lighting to Garry's Mod! Even on an old DX9-era engine, it computes light bouncing off walls and floors, and the shadows in the gaps between objects, in real time. Indirect light uses the Visibility Bitmask of Therrien et al. (2023) and denoising uses the À-Trous Wavelet of Dammertz et al. (2010), both rewritten to run on this engine. Now available on the Steam Workshop!">
+                Garry's Mod に間接光を足すアドオンです！ DX9 世代の古いエンジンなのに、壁や床からの照り返しと、物のすき間にできる影を、リアルタイムで計算します。
+                間接光には Therrien ら (2023) の Visibility Bitmask を、ノイズ除去には Dammertz ら (2010) の À-Trous Wavelet を使っていて、
+                このエンジンで動くように書き直しました。Steam ワークショップで公開中です！
               </p>
               <p class="slide__links">
-                <a href="https://github.com/Geppetto-s-Puppet/GMod-SSGI" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
+                <a href="https://github.com/Geppetto-s-Puppet/GMod-SSGI" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM9 4h1v1h-1zM1 5h1v1h-1zM8 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1z"/></svg>GitHub</a>
+                <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3861745463" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M4 0h2v1h-2zM4 1h2v1h-2zM4 2h2v1h-2zM2 3h6v1h-6zM3 4h4v1h-4zM4 5h2v1h-2zM0 6h1v1h-1zM9 6h1v1h-1zM0 7h1v1h-1zM9 7h1v1h-1zM0 8h10v1h-10z"/></svg>Workshop</a>
               </p>
             </div>
           </article>
@@ -250,8 +250,8 @@
                 Unity が作ったデバイスを横取りして同期させ、画面全体を1枚の大きな三角形で覆って最適化。
               </p>
               <p class="slide__links">
-                <a href="https://github.com/Geppetto-s-Puppet/PEAK-HLSL" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
-                <a href="https://github.com/Geppetto-s-Puppet/DoronkoWanko_DLSS" target="_blank" rel="noopener" data-tw="press"><span data-en="→ Same idea: DLSS">→ 同系統: DLSS 実装</span></a>
+                <a href="https://github.com/Geppetto-s-Puppet/PEAK-HLSL" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM9 4h1v1h-1zM1 5h1v1h-1zM8 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1z"/></svg>GitHub</a>
+                <a href="https://github.com/Geppetto-s-Puppet/DoronkoWanko_DLSS" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h5v1h-5zM1 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h5v1h-5zM1 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM1 5h3v1h-3zM5 5h1v1h-1zM7 5h1v1h-1zM3 6h1v1h-1zM7 6h1v1h-1zM3 7h5v1h-5z"/></svg><span data-en="Same idea: DLSS">同系統: DLSS 実装</span></a>
               </p>
             </div>
           </article>
@@ -284,7 +284,7 @@
                 経路探索、標的選択、待ち伏せ、壁の突破、個体数のスケーリングまで。Java とネイティブコンポーネントで書いています。自己診断・速度較正・テストアリーナ付き。
               </p>
               <p class="slide__links">
-                <a href="https://github.com/Geppetto-s-Puppet/SKULL-26.2" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
+                <a href="https://github.com/Geppetto-s-Puppet/SKULL-MC26.2" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM9 4h1v1h-1zM1 5h1v1h-1zM8 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1z"/></svg>GitHub</a>
               </p>
             </div>
           </article>
@@ -316,9 +316,9 @@
                 シェーダーコミュニティの JP フォーラム管理人を任されました。
               </p>
               <p class="slide__links">
-                <a href="https://github.com/Geppetto-s-Puppet/into-the-reality" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
-                <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3649105117" target="_blank" rel="noopener" data-tw="press">→ Workshop</a>
-                <a href="https://youtu.be/FJcy_iqmzbs" target="_blank" rel="noopener" data-tw="press"><span data-en="→ Video">→ 動画</span></a>
+                <a href="https://github.com/Geppetto-s-Puppet/into-the-reality" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM9 4h1v1h-1zM1 5h1v1h-1zM8 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1z"/></svg>GitHub</a>
+                <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3649105117" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M4 0h2v1h-2zM4 1h2v1h-2zM4 2h2v1h-2zM2 3h6v1h-6zM3 4h4v1h-4zM4 5h2v1h-2zM0 6h1v1h-1zM9 6h1v1h-1zM0 7h1v1h-1zM9 7h1v1h-1zM0 8h10v1h-10z"/></svg>Workshop</a>
+                <a href="https://youtu.be/FJcy_iqmzbs" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2v1h-2zM2 2h4v1h-4zM2 3h6v1h-6zM2 4h8v1h-8zM2 5h8v1h-8zM2 6h6v1h-6zM2 7h4v1h-4zM2 8h2v1h-2z"/></svg><span data-en="Video">動画</span></a>
               </p>
             </div>
           </article>
@@ -346,8 +346,8 @@
                 手を動かして検証しながら積み上げました。テストは110本。フェルミ・ディラック分布とは機械精度で、φ⁴ キンクソリトンのエネルギーとも照合しています。PyPI で公開済み。
               </p>
               <p class="slide__links">
-                <a href="https://github.com/Geppetto-s-Puppet/kappalogic" target="_blank" rel="noopener" data-tw="press">→ GitHub</a>
-                <a href="https://pypi.org/project/kappalogic/" target="_blank" rel="noopener" data-tw="press">→ PyPI</a>
+                <a href="https://github.com/Geppetto-s-Puppet/kappalogic" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM9 4h1v1h-1zM1 5h1v1h-1zM8 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1z"/></svg>GitHub</a>
+                <a href="https://pypi.org/project/kappalogic/" target="_blank" rel="noopener" data-tw="press"><svg class="lk" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 1h10v1h-10zM0 2h1v1h-1zM4 2h2v1h-2zM9 2h1v1h-1zM0 3h1v1h-1zM4 3h2v1h-2zM9 3h1v1h-1zM0 4h10v1h-10zM0 5h1v1h-1zM9 5h1v1h-1zM0 6h1v1h-1zM9 6h1v1h-1zM0 7h1v1h-1zM9 7h1v1h-1zM0 8h10v1h-10z"/></svg>PyPI</a>
               </p>
             </div>
           </article>
@@ -713,8 +713,8 @@
   </div>
 </footer>
 
-<script src="assets/js/tween.js?v=45"></script>
-<script src="assets/js/scene.js?v=45"></script>
-<script src="assets/js/main.js?v=45"></script>
+<script src="assets/js/tween.js?v=47"></script>
+<script src="assets/js/scene.js?v=47"></script>
+<script src="assets/js/main.js?v=47"></script>
 </body>
 </html>
